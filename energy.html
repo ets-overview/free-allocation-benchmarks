@@ -79,6 +79,13 @@
   #panel h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
             margin:16px 0 7px;border-top:1px solid var(--line);padding-top:13px}
   #panel h3.renh{color:var(--ren)}
+  #panel table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 16px;line-height:1.4}
+  #panel table.cmp th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+    border-bottom:2px solid var(--line);padding:5px 6px}
+  #panel table.cmp td{vertical-align:top;border-bottom:1px solid var(--line);padding:6px;color:#39414d}
+  #panel table.cmp td:first-child{font-weight:600;color:#1f2933;width:26%}
+  #panel table.cmp td.chg{background:#eef6f1}
+  #panel .tblnote{font-size:12px;color:var(--muted);margin:-8px 0 16px}
   #panel ul{list-style:none;margin:0;padding:0}
   #panel li{padding:5px 0;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
   #panel li .rel{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
@@ -180,7 +187,7 @@
   <button class="btn" id="csv">Download CSV</button>
   <div class="spacer"></div>
   <span class="count" id="count"></span>
-  <span class="count" style="margin-left:14px">Updated 30 Nov 2026</span>
+  <span class="count" style="margin-left:14px">Updated 1 Dec 2026</span>
 </div>
 
 <div id="wrap">
@@ -280,6 +287,7 @@
     <div class="num" id="pNum"></div>
     <div class="meta" id="pMeta"></div>
     <p class="sum" id="pSum"></p>
+    <div id="pTbl"></div>
     <div id="pRen"></div>
     <div id="pRels"></div>
     <a class="ext" id="pCm" target="_blank" rel="noopener" href="legislation.html">Also on the climate legislation map ↗</a>
@@ -371,9 +379,17 @@ const L = [
  sum:"Specifies the pre-qualification and award criteria that renewables auctions must use under the Net-Zero Industry Act: mandatory standards on responsible business conduct, cybersecurity and ability to deliver, plus optional criteria on resilience of supply chains, environmental sustainability and system integration. The instrument that turns the 'buy European' argument into auction design.",
  rel:[["im","nzia"]]},
 {id:"p_permit", lvl:1, num:"COM(2025) 1007", title:"Accelerated permitting for grids, storage and renewables", yr:2025, dom:"re", st:"p",
- prop:"Tabled 10 December 2025 · procedure 2025/0400(COD) · European Grids Package · Council general approach 26 June 2026 · Parliament mandate 8 July 2026 · provisional agreement 18 November 2026, awaiting endorsement by Council and Parliament · 18 months to transpose",
+ prop:"Tabled 10 December 2025 · procedure 2025/0400(COD) · European Grids Package · rapporteur Niels Fuglsang (S&D) · Council general approach 26 June 2026 · Parliament mandate 8 July 2026 · provisional agreement 18 November 2026 · awaiting ITRE vote, plenary and Council adoption · 18 months to transpose",
  url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52025PC1007",
- sum:"Would amend the Renewable Energy Directive, the Electricity Market Directive and the Gas and Hydrogen Directive to extend the permitting logic of RED III to grids, storage and recharging: grid projects presumed to be in the overriding public interest until climate neutrality, streamlined environmental assessment, digital permitting, benefit-sharing with local communities for larger renewable projects, and a shift in grid connection from 'first come, first served' towards 'first ready, first served'. The renewables side of the Grids Package. Parliament's Industry Committee adopted its report on 2 July 2026 (A10-0195/2026, rapporteur Niels Fuglsang, S&D) and the plenary confirmed the negotiating mandate on 8 July. The second trilogue, in Strasbourg on 6 October 2026, turned on how far permitting may override environmental protection \u2014 the overriding public interest presumption and the derogations that follow from it \u2014 together with digitalisation, the renewal of existing installations, benefit-sharing and the use of an independent facilitator, all of which went back to technical work. The final trilogue, which began on 17 November 2026, ended in a provisional agreement early on 18 November \u2014 the first half of the Grids Package, in the Irish presidency's words. As reported, the deal sets maximum approval times, a single national digital portal for every permitting step, and grid connections to be handled within three months, or six where duly justified, with exceptions for small or isolated systems; recharging stations are within its scope. The agreed text has not yet been published. Once both institutions have endorsed it and it has been formally adopted after legal-linguistic revision, member states will have 18 months to transpose it.",
+ sum:"Would amend the Renewable Energy Directive, the Electricity Market Directive and the Gas and Hydrogen Directive to carry the permitting logic of RED III over to grids, storage and recharging. RED III already set deadlines, a presumption of overriding public interest and renewables acceleration areas for renewable plants; this directive sets time limits for the first time for transmission and distribution grid projects, stand-alone storage and recharging stations, and puts them under the same presumption. It is the first half of the European Grids Package; the TEN-E recast is the second. The provisional agreement was reached early on 18 November 2026, with Darragh O'Brien negotiating for the Irish presidency. Beyond the figures in the table, it creates a single national digital portal covering every step of a permit, a dedicated EU-wide permitting framework for electricity grid infrastructure, streamlined environmental assessment and faster upgrading of existing renewable plants; one report adds that member states may treat an authority's silence on intermediate steps as tacit approval. The length of the new time limits for grid projects themselves has not been made public. The presidency debriefed ambassadors on 18 November; Parliament's Industry Committee still has to vote on the text, followed by the plenary and the Council. The directive enters into force 20 days after publication, and member states then have 18 months to transpose it.",
+ tbl:{t:"Proposal and provisional agreement",h:["","Commission, Dec 2025","Agreed, 18 Nov 2026"],
+  r:[["Solar equipment and co-located storage (not hydrogen)","3 months, above 100 kW on artificial structures","3 months at most"],
+     ["Stand-alone storage and recharging stations","6 months, above 100 kW","6 months at most; pumped hydro storage 2 years",1],
+     ["Grid connection procedure","1 month below 100 kW; 3 months for solar and storage above 100 kW","3 months, 6 where duly justified; derogation for small or isolated systems such as the outermost regions",1],
+     ["No administrative permit needed","100 kW or less for solar, storage and recharging","Up to 200 kW for small solar, storage (not hydrogen) and recharging; recharging stations up to 1 MW on artificial structures",1],
+     ["Mandatory benefit-sharing with local communities","Projects above 10 MW","Projects above 7 MW; renewable energy community projects exempt; member states may also support vulnerable and energy-poor customers",1],
+     ["Overriding public interest","Presumed for renewables, grids, storage and recharging","Presumption kept; member states may set it aside only in duly justified cases of cultural heritage or security and defence",1]],
+  n:"Shaded cells are where the deal changed the proposal. From the Council's, Parliament's and Commission's press material of 18 November 2026; the agreed text has not been published."},
  rel:[["am","red2"],["am","emdir"],["am","gasdir"],["rl","p_tene"]]},
 
 // ---------- Efficiency & buildings
@@ -519,9 +535,9 @@ const L = [
  ren:"Introduces sea-basin planning for offshore grids: member states agree non-binding offshore renewable generation goals per sea basin, and ENTSO-E draws up integrated offshore network development plans to match.",
  rel:[["rp","tene13"],["rl","red3"]]},
 {id:"p_tene", lvl:1, num:"COM(2025) 1006", title:"TEN-E recast (European Grids Package)", yr:2025, dom:"mk", st:"p",
- prop:"Tabled 10 December 2025 · procedure 2025/0399(COD) · European Grids Package · Council general approach 26 June 2026 · Parliament mandate 16 September 2026 · in trilogue; not yet agreed",
+ prop:"Tabled 10 December 2025 · procedure 2025/0399(COD) · European Grids Package · rapporteur Tsvetelina Penkova (S&D) · Council general approach 26 June 2026 · Parliament mandate 16 September 2026 · second and third trilogues 13 October and 10 November 2026 · final trilogue expected early December",
  url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52025PC1006",
- sum:"Would repeal and replace the 2022 TEN-E Regulation and amend the ACER Regulation and the Gas and Hydrogen Market Regulation. Fast-tracks approval and financing of projects of common interest, requires regulators in every member state receiving a significant share of a project's benefits to share its costs, and directs part of congestion income into relieving the congested interconnectors. The main legislative piece of the Grids Package. Parliament's Industry Committee adopted its report on 10 September 2026 (A10-0231/2026, rapporteur Tsvetelina Penkova, S&D) and the plenary confirmed the negotiating mandate on 16 September. At the second trilogue, on 13 October 2026, the co-legislators agreed that sensitivity analyses in network planning become mandatory, as the Council wanted, with elements of Parliament's alternative-scenario text folded in; the two most contested points — whether the detail goes into delegated or implementing acts, and the sequencing of scenarios — were held over to a later round. When the permitting directive was agreed on 18 November 2026, the presidency called it the first half of the Grids Package: this regulation, the second half, is still open, and no date for the next round has been announced.",
+ sum:"Would repeal and replace the 2022 TEN-E Regulation and amend the ACER Regulation and the Gas and Hydrogen Market Regulation. Fast-tracks approval and financing of projects of common interest, requires regulators in every member state receiving a significant share of a project's benefits to share its costs, and directs part of congestion income into relieving the congested interconnectors. The main legislative piece of the Grids Package. Parliament's Industry Committee adopted its report on 10 September 2026 (A10-0231/2026, rapporteur Tsvetelina Penkova, S&D) and the plenary confirmed the negotiating mandate on 16 September. At the second trilogue, on 13 October 2026, the co-legislators agreed that sensitivity analyses in network planning become mandatory, as the Council wanted, with elements of Parliament's alternative-scenario text folded in; the two most contested points — whether the detail goes into delegated or implementing acts, and the sequencing of scenarios — were held over to a later round. A third trilogue on 10 November 2026 agreed a timetable for network planning and moved on the central scenario and congestion income without settling either. On the central scenario, the Council wants it adopted by implementing act, with member states verifying the data and assumptions, while Parliament largely backs the Commission's central planning. On congestion income, the Council would phase in the share reserved for cross-border projects on the Union list from 10%, rising by five points a year to 25%, and exclude income from internal bidding-zone borders and income collected before the regulation applies; Parliament wants 30%. A final trilogue is expected in early December 2026.",
  ren:"Grids are now the main bottleneck for renewables — connection queues, not permits, are what hold projects back in much of the EU — which is why this and the permitting directive are treated as renewables files.",
  rel:[["rp","tene22"],["am","acer"],["am","gasreg"]]},
 
@@ -1301,6 +1317,11 @@ function open(d){
   document.getElementById("pSum").innerHTML=
     (d.prop?`<span style="display:block;color:var(--violet);font-weight:600;font-size:12.5px;margin-bottom:7px">${esc(d.prop)}</span>`:"")+
     esc(d.sum);
+  document.getElementById("pTbl").innerHTML = d.tbl
+    ? `<h3>${esc(d.tbl.t)}</h3><table class="cmp"><thead><tr>${d.tbl.h.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>`+
+      d.tbl.r.map(r=>`<tr>${r.slice(0,3).map((c,i)=>`<td${i===2&&r[3]?' class="chg"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")+
+      `</tbody></table>`+(d.tbl.n?`<p class="tblnote">${esc(d.tbl.n)}</p>`:"")
+    : "";
   document.getElementById("pRen").innerHTML = d.ren
     ? `<h3 class="renh">Renewables provisions</h3><p class="sum" style="margin:0">${esc(d.ren)}</p>` : "";
 
