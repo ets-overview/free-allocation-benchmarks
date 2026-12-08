@@ -258,8 +258,9 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
            than deferring it. So the cap overstates what is actually purchasable in any given year.</p>
       </div>
     </div>
-    <div class="warn" style="margin-top:16px"><strong>Aviation has its own separate cap</strong>, calculated
-      bottom-up rather than from the reduction factor. The headline figure charted below is the cap for
+    <div class="warn" style="margin-top:16px"><strong>Aviation has its own separate cap</strong>, set under
+      Article 3c from its own starting point and reduced each year in line with the reduction factor (see the
+      <a href="aviation.html">aviation page</a>). The headline figure charted below is the cap for
       electricity and heat generation, industry and maritime transport. Comparing it directly against total
       verified emissions mixes
       scopes. The comparison that is like for like is on the free allocation chart, where both series come from
@@ -267,7 +268,7 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
   </div>
 
   <div class="panel">
-    <h2>The cap, 2013 to 2040</h2>
+    <h2>The cap, 2013 to 2050</h2>
     <p class="sub">Every allowance is a right to emit one tonne of CO₂e, and the cap is simply how many exist.
        It falls each year by a fixed number of allowances — the linear reduction factor applied to a fixed
        reference quantity — so the decline is a straight line, not a percentage curve. Two things make the recent
@@ -287,6 +288,7 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
       <span><span class="sw d" style="border-color:#6b5bd2"></span>Commission proposal, 3.7% then 1.7% — also the Council presidency's proposed general approach of 7 December, if all 260 million international credits are available</span>
       <span><span class="sw d" style="border-color:#16a085"></span>Parliament: Environment Committee position of 7 December — 3.8% from 2031, 3.7% from 2034, 2.7% from 2036, 1.7% from 2039</span>
       <span><span class="sw" style="border-color:#b9b0ee;background:rgba(107,91,210,.22)"></span>Allowances added on top for permanent removals (Art. 9c, 250 Mt over 2031–40)</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:#1f8a5f;transform:rotate(45deg);margin:0 6px 0 2px"></span>2050: the Climate Law's climate-neutrality date</span>
       <span><span class="sw d" style="border-color:#d68910"></span>Fallback: 2.7% from 2036 if international credits prove unavailable — in the Council text, the end of a sliding scale reached below 52 million credits</span>
     </div>
     <div class="warn" style="margin-top:16px" id="capNote"><strong>Switch to “Annual change” to see the reduction
@@ -300,6 +302,17 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
       <strong>2039</strong>. The July 2026 proposal deliberately flattens the trajectory — 3.7% a year for 2031–35,
       then 1.7% — so allowances are still being issued in 2040. That is what aligns the ETS with a 90% net target
       rather than a 100% gross one.</div>
+    <div class="warn" style="margin-top:16px"><strong>After 2040 the lines are mechanical.</strong> Neither the
+      Commission, the Council presidency nor the Environment Committee sets a separate trajectory beyond 2040: the
+      last factor in each text applies "from" 2036 or 2039 without an end date, and the Directive keeps reducing the
+      cap by it every year, as it does today. Continued that way, the Commission's 1.7% takes the cap to zero in
+      <strong><span id="zProp"></span></strong>, the Environment Committee's path in
+      <strong><span id="zEp"></span></strong>, the 2.7% fallback in <strong><span id="zFb"></span></strong> and
+      today's 4.4% in <strong><span id="zExt"></span></strong> — every one of them before 2050, the year the
+      Climate Law sets for climate neutrality. A cap of zero means no new allowances, not zero emissions: banked
+      allowances, the market stability reserve, removals and, under the proposals, international credits would
+      still be there. The post-2040 framework is for a later review, so read this part of the chart as where the
+      factors lead, not as a forecast.</div>
     <div class="warn" style="margin-top:16px"><strong>Two things sit on top of that line.</strong> The removals
       top-up is drawn with the ramp modelled by the Öko-Institut — rising from about 2 Mt in 2031 to 48 Mt in
       2040, 250 Mt in total; the proposal fixes the total, not the yearly profile. A further 10 Mt can be
@@ -955,7 +968,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
        2031 rising to 48 Mt in 2040), because the proposal fixes the total and not the profile; the contingent
        10 Mt is not drawn. The cap increases for the wider aviation and maritime scope are not included, so the
        proposed cap is still understated somewhat. The fallback line applies 2.7% from 2036 to the same base, and the Environment Committee's four factors are
-       applied to the same base from 2031.
+       applied to the same base from 2031. After 2040 every line simply continues its last factor until the
+       cap reaches zero, because no text sets anything else.
        Treat all of them as showing shape, not level.</p>
     <p><strong>Proposed MSR rules.</strong> Drawn from the proposal as summarised by the Öko-Institut and the
        Florence School of Regulation: 12% intake from 2028 above an upper threshold of 947 Mt; the excess over
@@ -1029,15 +1043,15 @@ CAP[2029]=CAP[2028]-R44;
 CAP[2030]=CAP[2029]-R44;
 // mechanical extension of current rules
 const EXT={2030:CAP[2030]};
-for(let y=2031;y<=2042;y++) EXT[y]=Math.max(0, EXT[y-1]-R44);
+for(let y=2031;y<=2050;y++) EXT[y]=Math.max(0, EXT[y-1]-R44);
 // proposed Phase 5 factors
 const PROP={2030:CAP[2030]};
 for(let y=2031;y<=2035;y++) PROP[y]=PROP[y-1]-R37;
-for(let y=2036;y<=2042;y++) PROP[y]=PROP[y-1]-R17;
+for(let y=2036;y<=2050;y++) PROP[y]=Math.max(0, PROP[y-1]-R17);
 // fallback: 2.7% from 2036 if the Commission reports by 31 Jan 2033 that suitable credits are unavailable
 const R27 = REF*0.027/1e6;
 const FB={2035:PROP[2035]};
-for(let y=2036;y<=2042;y++) FB[y]=Math.max(0, FB[y-1]-R27);
+for(let y=2036;y<=2050;y++) FB[y]=Math.max(0, FB[y-1]-R27);
 // allowances added for permanent removals (Art. 9c): 250 Mt over 2031–2040. The proposal fixes the total,
 // not the profile; drawn with the linear ramp modelled by the Öko-Institut (≈2 Mt in 2031 to 48 Mt in 2040).
 const REM={};
@@ -1045,7 +1059,7 @@ for(let y=2031;y<=2040;y++) REM[y]=2+(48-2)*(y-2031)/9;
 // Parliament: Environment Committee position, 7 December 2026 — 3.8% 2031–33, 3.7% 2034–35, 2.7% 2036–38, 1.7% from 2039
 const EPF=y=>y<=2033?0.038:y<=2035?0.037:y<=2038?0.027:0.017;
 const EP3={2030:CAP[2030]};
-for(let y=2031;y<=2042;y++) EP3[y]=Math.max(0, EP3[y-1]-REF*EPF(y)/1e6);
+for(let y=2031;y<=2050;y++) EP3[y]=Math.max(0, EP3[y-1]-REF*EPF(y)/1e6);
 
 const TNAC={2018:1654.9, 2019:1385.5, 2020:1579.6, 2021:1449.3,
             2022:1134.8, 2023:1111.7, 2024:1148.0, 2025:1023.5};
@@ -1125,7 +1139,8 @@ document.getElementById("revKpis").innerHTML=REV.map(k=>
   `<div class="card"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
 
 // ---------------------------------------------------------------- cap chart
-const capYears=[]; for(let y=2013;y<=2042;y++) capYears.push(y);
+const capYears=[]; for(let y=2013;y<=2050;y++) capYears.push(y);
+const zeroYear=o=>{for(let y=2031;y<=2050;y++) if(o[y]<=0) return y; return null;};
 let capChart, capMode="level";
 // why the cap moved in each year, for the annual-change view
 const CAPWHY={
@@ -1163,6 +1178,8 @@ function drawCap(){
     if(document.getElementById("showFb").checked)
       ds.push({label:"Fallback, 2.7% from 2036",data:capYears.map(y=>y<2035?null:(FB[y]??null)),
         borderColor:"#d68910",borderDash:[3,3],borderWidth:2,pointRadius:0,pointHitRadius:12,tension:0});
+    ds.push({label:"EU climate neutrality, 2050",data:capYears.map(y=>y===2050?0:null),type:"line",showLine:false,
+      pointStyle:"rectRot",pointRadius:8,pointHoverRadius:10,borderColor:"#1f8a5f",backgroundColor:"#1f8a5f"});
     data={labels:capYears.map(String),datasets:ds};
     opts={responsive:true,maintainAspectRatio:false,
       interaction:{mode:"index",intersect:false,axis:"x"},
@@ -1173,14 +1190,22 @@ function drawCap(){
               x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:90,minRotation:90,font:{size:10}}}}};
   }else{
     const d=capDiffs();
-    data={labels:capYears.map(String),datasets:[{label:"Reduction on the previous year",data:d,
-      backgroundColor:capYears.map(y=>CAPWHY[y]?CAPWHY[y][2]:"rgba(11,61,145,.85)"),borderRadius:3}]};
+    const dd=o=>capYears.map(y=>y<=2030||o[y-1]==null||o[y-1]<=0?null:+(o[y-1]-o[y]).toFixed(1));
+    const cds=[{label:"Cap in force",data:d,skipNull:true,
+      backgroundColor:capYears.map(y=>CAPWHY[y]?CAPWHY[y][2]:"rgba(11,61,145,.85)"),borderRadius:3}];
+    if(prop) cds.push({label:"Commission proposal / Council presidency text",data:dd(PROP),skipNull:true,
+      backgroundColor:"rgba(107,91,210,.75)",borderRadius:3});
+    if(document.getElementById("showEp").checked) cds.push({label:"Parliament: Environment Committee",data:dd(EP3),skipNull:true,
+      backgroundColor:"rgba(22,160,133,.8)",borderRadius:3});
+    data={labels:capYears.map(String),datasets:cds};
     opts={responsive:true,maintainAspectRatio:false,
       interaction:{mode:"index",intersect:false,axis:"x"},
-      plugins:{legend:{display:false},
+      plugins:{legend:{display:cds.length>1,position:"bottom",labels:{boxWidth:12,font:{size:11}}},
         tooltip:{callbacks:{title:c=>`Year ${c[0].label}`,
-          label:c=>`Cap falls ${f1(c.parsed.y)} Mt`,
+          label:c=>`${c.dataset.label}: cap falls ${f1(c.parsed.y)} Mt`,
           afterBody:c=>{const y=+c[0].label; const w=CAPWHY[y];
+            if(y>2030){const f=c.find(x=>x.dataset.label.startsWith("Parliament"));
+              return ["Commission: "+(y<=2035?"3.7%":"1.7%")+" of the reference quantity"].concat(f?["Environment Committee: "+(EPF(y)*100).toFixed(1)+"%"]:[]);}
             return w?[w[0],w[1]]:["Annual reduction factor only"];}}}},
       scales:{y:{beginAtZero:true,title:{display:true,text:"Fall in the cap versus the previous year, Mt"},grid:{color:"#eef1f5"}},
               x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:90,minRotation:90,font:{size:10}}}}};
@@ -1237,6 +1262,7 @@ drawCap();
   document.getElementById("epC40").textContent=f1(EP3[2040]);
   document.getElementById("prC40").textContent=f1(PROP[2040]);
   document.getElementById("epDiff").textContent=f1(tProp-tEp);
+  [["zProp",PROP],["zEp",EP3],["zFb",FB],["zExt",EXT]].forEach(([id,o])=>document.getElementById(id).textContent=zeroYear(o));
 })();
 
 document.querySelector("#lrfTbl tbody").innerHTML=LRF.map(r=>
