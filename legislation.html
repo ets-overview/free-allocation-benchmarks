@@ -99,6 +99,7 @@
   #legend .ln.dash{border-top-style:dashed}
   #legend .ln.dot2{border-top-style:dotted}
   #legend .ln.fine{border-top:1px dashed #cfd6de}
+  #legend .tog{display:none}
   #legend .hint{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.45}
 
   #tip{position:absolute;pointer-events:none;background:#14181f;color:#fff;font-size:12.5px;
@@ -183,6 +184,49 @@ header a.xnav{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4p
   color:#eaf7fb;font-weight:600;font-size:13px}
 header a.xnav:hover{background:rgba(10,147,181,.55);color:#fff;border-color:#5fd0e8}
 header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:0 0 auto}
+
+  /* ===== touch & small screens (Dec 2026) ===== */
+  canvas{touch-action:none;-webkit-user-select:none;user-select:none}
+  #zoomer{position:absolute;right:14px;bottom:14px;z-index:6;display:flex;flex-direction:column;
+          background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(20,24,31,.08)}
+  #zoomer button{border:0;background:#fff;font:600 20px/1 -apple-system,Segoe UI,sans-serif;width:40px;height:40px;
+                 color:var(--ink);cursor:pointer;padding:0}
+  #zoomer button+button{border-top:1px solid var(--line)}
+  #zoomer button:hover{background:#f2f5f9}
+  #scrim{position:fixed}
+  #intro{position:fixed;max-height:calc(100vh - 32px)}
+  @supports (height:100dvh){ html,body{height:100dvh} #intro{max-height:calc(100dvh - 32px)} }
+  #barTog{display:none}
+  #intro .x{display:none;position:sticky;top:0;float:right;margin:-6px -6px 0 8px;border:0;background:#fff;
+            font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:8px}
+  @media (max-width:600px){
+    header{padding-top:9px !important;padding-bottom:9px !important;gap:6px 10px !important}
+    header h1{font-size:15.5px !important}
+    header .tagline{display:none !important}
+    header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    /* links wrap here rather than scroll: a scrolling row would clip the EU ETS drop-down */
+    header .links,header .top .links,header span.links{gap:5px !important;row-gap:5px !important}
+    header a{font-size:12px !important;padding:3px 8px !important;white-space:nowrap !important}
+    header a[aria-current]{display:none}
+    .bar{padding:7px 12px !important;gap:6px !important;row-gap:6px !important}
+    .bar:not(.open) > :not(.keep){display:none !important}
+    .bar.open{max-height:55vh;overflow:auto}
+    #barTog{display:inline-block}
+    .bar .seg button{padding:6px 10px}
+    .bar input[type=search]{flex:1 1 90px;min-width:0}
+    #intro{width:auto;left:12px;right:12px;top:12px;bottom:auto;transform:none;max-width:none;
+           padding:18px 18px 16px;border-radius:12px}
+    #intro h2{font-size:17px;margin-bottom:10px}
+    #intro p{font-size:13.5px;line-height:1.55;margin-bottom:10px}
+    #intro .foot{margin-top:14px;padding-top:12px}
+    #intro .btn{width:100%;padding:11px 18px}
+    #intro .x{display:block}
+    #panel{top:10px;left:10px;right:10px;max-height:calc(100% - 20px);padding:16px 16px}
+    #legend{left:10px;bottom:10px;max-width:calc(100% - 80px)}
+    #legend .tog{display:block;border:0;background:none;font:inherit;font-size:12.5px;color:var(--accent);padding:0;cursor:pointer}
+    #legend:not(.open) .row,#legend:not(.open) .hint{display:none}
+    #zoomer{right:10px;bottom:10px}
+  }
 </style>
 </head>
 <body>
@@ -209,13 +253,14 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
 </header>
 
 <div class="bar">
-  <span class="seg">
+  <span class="seg keep">
     <button id="mNet">Network</button><button id="mTime" class="on">Timeline</button>
   </span>
   <span class="seg" id="lvlSeg" role="group" aria-label="How much detail to show">
     <button data-lvl="1" title="Principal instruments only — the act that creates each regime, plus the live proposals that would change one">Core</button><button data-lvl="2" title="Adds the implementing and delegated acts that operate each regime, and the landmark revisions">+ machinery</button><button data-lvl="3" title="Every act, including repealed predecessors and technical amendments">All</button>
   </span>
-  <input type="search" id="q" placeholder="Search legislation…">
+  <input type="search" id="q" class="keep" placeholder="Search legislation…">
+  <button class="btn keep" id="barTog" aria-expanded="false">Filters</button>
   <select id="dom"></select>
   <span class="chip" data-st="g"><span class="dot" style="background:var(--green)"></span>In force, unamended</span>
   <span class="chip" data-st="y"><span class="dot" style="background:var(--yellow)"></span>In force, amended</span>
@@ -226,7 +271,7 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
   <button class="btn" id="csv">Download CSV</button>
   <div class="spacer"></div>
   <span class="count" id="count"></span>
-  <span class="count" style="margin-left:14px">Updated 6 Nov 2026 · <a href="changelog.html" style="color:inherit">what changed</a></span>
+  <span class="count" style="margin-left:14px">Updated 10 Dec 2026 · <a href="changelog.html" style="color:inherit">what changed</a></span>
 </div>
 
 <div id="wrap">
@@ -235,9 +280,11 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
      number, title, year, policy area, status, EUR-Lex link and the relations between them — are available as a
      CSV file from the &ldquo;Download CSV&rdquo; button in the toolbar above.</p>
   <div id="tip"></div>
+  <div id="zoomer"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
 
   <div id="scrim"></div>
   <div id="intro">
+    <button class="x" id="introX" aria-label="Close">×</button>
     <h2>About this map</h2>
     <p>Mapping climate legislation presents a particular challenge because of the broad and cross-cutting nature
        of climate policy. Many legal acts are only partially related to climate change, even though they may have
@@ -283,12 +330,13 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     <p>If you believe that important legislation is missing, or anything here is wrong, please feel free to
        get in touch on <a href="https://www.linkedin.com/in/julian-rosenthal" target="_blank" rel="noopener">LinkedIn</a>.</p>
     <div class="foot">
-      <span style="font-size:12.5px;color:var(--muted)">Reopen any time from “About this map” in the toolbar.<br><strong>Last updated 8 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span>
+      <span style="font-size:12.5px;color:var(--muted)">Reopen any time from “About this map” in the toolbar.<br><strong>Last updated 10 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span>
       <button class="btn" id="introClose">Explore the map</button>
     </div>
   </div>
 
   <div id="legend">
+    <button class="tog" id="legTog" aria-expanded="false">Legend</button>
     <div class="row"><span class="dot" style="background:var(--green)"></span>In force, text as adopted</div>
     <div class="row"><span class="dot" style="background:var(--yellow)"></span>In force, amended since adoption</div>
     <div class="row"><span class="dot" style="background:var(--red)"></span>Repealed or expired</div>
@@ -298,7 +346,7 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     <div class="row"><span class="ln dot2"></span>implements / supplements</div>
     <div class="row"><span class="ln fine"></span>relates to (no formal legal link)</div>
     <div class="hint">Nodes are anchored to their year of adoption and grouped into policy-area lanes, so the
-      amendment arrows run left to right through time. Scroll to zoom, drag the background to pan.</div>
+      amendment arrows run left to right through time. Scroll or pinch to zoom, drag the background to pan.</div>
   </div>
 
   <div id="panel">
@@ -528,9 +576,9 @@ const L = [
  sum:"Requires fuel economy and CO\u2082 information to be made available to consumers for new passenger cars \u2014 the label on the windscreen, the guide in the showroom. The oldest act in this map, and the point at which EU vehicle CO\u2082 policy began as consumer information rather than as a binding standard.",
  rel:[]},
 {id:"p_cars35", lvl:2, num:"COM(2025) 995", title:"CO\u2082 standards for light-duty vehicles and vehicle labelling", yr:2025, dom:"tr", st:"p",
- prop:"Tabled 16 December 2025 \u00b7 procedure 2025/0420(COD) \u00b7 ENVI position adopted 4 November 2026, 48-30-2 \u00b7 plenary expected December 2026",
+ prop:"Tabled 16 December 2025 \u00b7 procedure 2025/0420(COD) \u00b7 ENVI position adopted 4 November 2026, 48-30-2 \u00b7 plenary 14-17 December 2026 \u00b7 Council: presidency compromise of 5 December failed to win a mandate in Coreper on 9 December, next attempt 16 December",
  url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52025PC0995",
- sum:"Would amend the CO\u2082 emission standards for new light-duty vehicles and overhaul vehicle labelling, repealing the 1999 labelling directive and folding consumer information into the same instrument as the fleet targets. Tabled in December 2025, and the vehicle for the contested review of the 2035 zero-emission requirement. That review is now well advanced and going one way. The Industry and Transport committees approved a preliminary compromise in late October 2026, and on 4 November the Environment Committee endorsed a deal struck between S&D, Renew Europe and the EPP by 48 votes to 30 with 2 abstentions: a 87.5% cut for cars by 2035 rather than 100%, with up to 95% of the remaining emissions offsettable against low-carbon steel credits, and multipliers that count a small electric car under 4.2 metres as 1.4 vehicles, an energy-efficient electric car as 1.2, and both as 1.5 and 1.3 under a social leasing scheme. France and Germany had agreed on 90% in October; Parliament is due to adopt its position at the December 2026 plenary.",
+ sum:"Would amend the CO\u2082 emission standards for new light-duty vehicles and overhaul vehicle labelling, repealing the 1999 labelling directive and folding consumer information into the same instrument as the fleet targets. Tabled in December 2025, and the vehicle for the contested review of the 2035 zero-emission requirement. That review is now well advanced and going one way. The Industry and Transport committees approved a preliminary compromise in late October 2026, and on 4 November the Environment Committee endorsed a deal struck between S&D, Renew Europe and the EPP by 48 votes to 30 with 2 abstentions: a 87.5% cut for cars by 2035 rather than 100%, with up to 95% of the remaining emissions offsettable against low-carbon steel credits, and multipliers that count a small electric car under 4.2 metres as 1.4 vehicles, an energy-efficient electric car as 1.2, and both as 1.5 and 1.3 under a social leasing scheme. France and Germany had agreed on 90% in October; Parliament is due to adopt its position at the December 2026 plenary. In Council, the Irish presidency's compromise of 5 December (ST 16306/26) sets 90% for cars and vans in 2035 with no requirement to offset the remaining 10%, keeps the vans 2030 target at 40%, makes compliance multiannual (cars 2030-31, vans 2030-32), keeps a 1.3 multiplier for small electric cars made in the EU and 1.1 for other electric vehicles until 2035, adds a bonus of up to 0.1 for EU-made vehicles using EU low-carbon steel or aluminium, and creates a category of vehicles running only on renewable fuels of non-biological origin from 2035, capped at 4% of a manufacturer's registrations. Ambassadors failed to agree it, together with the Industrial Accelerator Act, on 9 December and try again on 16 December.",
  rel:[["am","cars19"],["rp","carlabel"],["rl","cars23"]]},
 {id:"hdv19", lvl:1, num:"Reg. (EU) 2019/1242", title:"CO₂ standards for heavy-duty vehicles", yr:2019, dom:"tr", st:"y",
  eli:"reg/2019/1242",
@@ -683,9 +731,9 @@ const L = [
 
 // ---------- Proposals currently in the legislative procedure
 {id:"p_ets5", lvl:1, num:"COM(2026) 616", title:"EU ETS review — Phase 5, 2031–2040", yr:2026, dom:"cp", st:"p",
- prop:"Tabled 17 July 2026 · procedure 2026/0212(COD) · ENVI, rapporteur Peter Liese (EPP) · ENVI position 7 December 2026, 54–31–2 · plenary 16 December · presidency's proposed general approach 7 December (ST 16578/26), Environment Council 11 December · agreement targeted for Q1 2027",
+ prop:"Tabled 17 July 2026 · procedure 2026/0212(COD) · ENVI, rapporteur Peter Liese (EPP) · ENVI position 7 December 2026, 54–31–2 · plenary vote pulled from 16 December, expected January or February 2027 · presidency's proposed general approach 7 December (ST 16578/26), Environment Council 11 December · agreement targeted for Q1 2027",
  url:"https://climate.ec.europa.eu/document/download/c0b4ca8e-0e12-4b4e-9976-98c0b4224410_en",
- sum:"The most consequential ETS reform since 2005. Sets the Phase 5 framework aligned to the 2040 target: linear reduction factor of 3.7% for 2031–35 then 1.7%, free allocation extended to 2040 but conditional from 2031 on a verified decarbonisation investment plan, CBAM free allocation phase-out slowed and stretched to 2038, benchmark update rules for 2031–35 and 2036–40, a 4% cross-sectoral correction factor buffer, waste incineration brought into scope from 2031, aviation extended to flights within 5,000 km from 2029, maritime extended to 400–5,000 GT vessels, permanent carbon removals integrated via a 250 Mt cap increase, and a new Industrial Decarbonisation Bank from 2028. Council: the presidency's proposed general approach of 7 December, for adoption on 11 December, keeps 3.7% and 1.7% but slides the factor from 2036 up to 2.7% if fewer than 52 million of the 260 million international credits are available, starts a credits pilot in 2031, keeps the reserve's intake rate at 24%, caps benchmark reductions at 2.5% a year (2.2% for heat and fuel), adds 175 million allowances for 2031–2035 to lift the expected cross-sectoral correction factor to about 85%, creates a residual carbon leakage adjustment of about 70 million allowances for CBAM sectors and downstream products, exempts installations below 25,000 allowances and the top 10% performers from the investment conditions, sets a 40% priority share of auction revenue, adds business aviation from 2028 but drops the 5,000 km extension except for the UK and Switzerland, caps SAF support at 72 million allowances, extends maritime derogations to 2040 and delays waste incineration to 2036. Parliament: the Environment Committee's position of 7 December (54–31–2) sets 3.8% from 2031, 3.7% from 2034, 2.7% from 2036 and 1.7% from 2039, caps international credits at 140 million, brings removals in from 2029, earmarks at least 75% of auction revenue, ends CBAM-sector free allocation in 2038 with an export clause, phases in waste incineration from 2030 and covers yachts over 24 metres from 2029; the plenary votes on 16 December.",
+ sum:"The most consequential ETS reform since 2005. Sets the Phase 5 framework aligned to the 2040 target: linear reduction factor of 3.7% for 2031–35 then 1.7%, free allocation extended to 2040 but conditional from 2031 on a verified decarbonisation investment plan, CBAM free allocation phase-out slowed and stretched to 2038, benchmark update rules for 2031–35 and 2036–40, a 4% cross-sectoral correction factor buffer, waste incineration brought into scope from 2031, aviation extended to flights within 5,000 km from 2029, maritime extended to 400–5,000 GT vessels, permanent carbon removals integrated via a 250 Mt cap increase, and a new Industrial Decarbonisation Bank from 2028. Council: the presidency's proposed general approach of 7 December, for adoption on 11 December, keeps 3.7% and 1.7% but slides the factor from 2036 up to 2.7% if fewer than 52 million of the 260 million international credits are available, starts a credits pilot in 2031, keeps the reserve's intake rate at 24%, caps benchmark reductions at 2.5% a year (2.2% for heat and fuel), adds 175 million allowances for 2031–2035 to lift the expected cross-sectoral correction factor to about 85%, creates a residual carbon leakage adjustment of about 70 million allowances for CBAM sectors and downstream products, exempts installations below 25,000 allowances and the top 10% performers from the investment conditions, sets a 40% priority share of auction revenue, adds business aviation from 2028 but drops the 5,000 km extension except for the UK and Switzerland, caps SAF support at 72 million allowances, extends maritime derogations to 2040 and delays waste incineration to 2036. Parliament: the Environment Committee's position of 7 December (54–31–2) sets 3.8% from 2031, 3.7% from 2034, 2.7% from 2036 and 1.7% from 2039, caps international credits at 140 million, brings removals in from 2029, earmarks at least 75% of auction revenue, ends CBAM-sector free allocation in 2038 with an export clause, phases in waste incineration from 2030 and covers yachts over 24 metres from 2029. The plenary vote, planned for 16 December, was pulled on 9 December: Liese said the committee text did not yet have a majority after about 60 centre-right MEPs from France, Italy, Poland and Spain told the EPP leadership they could not support it, and Parliament sources expect the vote in January or February 2027. Trilogues can only start after it.",
  rel:[["am","ets"],["am","msr"],["rl","cl2040"],["rl","crcf"]]},
 {id:"p_fb", lvl:2, num:"COM(2026) 619", title:"Fall-back benchmark uplift for 2026–2030", yr:2026, dom:"cp", st:"p",
  prop:"Tabled 17 July 2026 · procedure 2026/0211(COD) · urgent procedure · Parliament first reading 22 October 2026, 474-82-28 · provisional agreement 12 November 2026 · endorsed by Coreper 18 November 2026 · awaiting Parliament's approval and formal adoption",
@@ -757,7 +805,7 @@ const L = [
  sum:"A short-lived fund for the export side of carbon leakage. CBAM protects EU producers only on the EU market; abroad, where they lose free allocation but competitors pay no carbon price, they get nothing. The Commission proposes a two-year bridge until the ETS review settles the question: member states would pay in 25% of their CBAM certificate revenue for 2026 and 2027 \u2014 about \u20ac308 m and \u20ac324 m, \u20ac632.5 m in all \u2014 with the other 75% going to the EU budget as a proposed own resource. Operators of ETS installations making listed aluminium, fertiliser and iron and steel goods could apply for support in 2028 and 2029 for their 2026 and 2027 production, on one of three conditions: they have implemented their energy-audit recommendations, their remaining investments pay back over more than five years, or they are legally committed to equivalent emission-reduction investments or a climate-neutrality plan. The Commission would run it directly; unspent money goes back to member states. The European Court of Auditors doubts how much new investment it would trigger, since the conditions largely mirror those already attached to free allocation. Parliament would start support a year earlier (2027\u20132029), open it to downstream users of CBAM goods that cut their use of them or invest in lower-carbon production, add urea, ammonium nitrate and ammonium sulphate, require climate-neutrality plans and social criteria, exclude firms breaching labour obligations or based in listed tax havens, send leftover money to international climate finance, and ask for an interim report by March 2028 that also weighs a transaction fee on the secondary ETS market, with a possible proposal to extend the fund beyond 2029. The July 2026 ETS review has since proposed a longer-term answer of its own: 15% free allocation for CBAM sectors from 2028.",
  rel:[["rl","ets"],["rl","cbam"],["rl","p_cbamx"],["rl","p_ets5"]]},
 {id:"p_ida", lvl:2, num:"COM(2026) 100", title:"Industrial Accelerator Act", yr:2026, dom:"ip", st:"p",
- prop:"Tabled 4 March 2026 \u00b7 procedure 2026/0068(COD) \u00b7 Council: policy debates 28 May and 24 September 2026, Irish presidency's draft mandate now expected early or mid-December; Competitiveness Council stocktake 3 December \u00b7 Parliament: joint ITRE/INTA/IMCO report, over 5,000 amendments, committee vote postponed from 1 to 14 December 2026",
+ prop:"Tabled 4 March 2026 \u00b7 procedure 2026/0068(COD) \u00b7 Council: policy debates 28 May and 24 September 2026, Irish presidency's compromise of 5 December failed to win a mandate in Coreper on 9 December, next attempt 16 December; Competitiveness Council stocktake 3 December \u00b7 Parliament: joint ITRE/INTA/IMCO report, over 5,000 amendments, committee vote postponed from 1 to 14 December 2026",
  url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026PC0100",
  sum:"Formally a regulation establishing a framework of measures for accelerating industrial capacity and decarbonisation in strategic sectors. Originally conceived as the Industrial Decarbonisation Accelerator Act and rebranded in 2025 when its scope widened from decarbonisation to industrial capacity generally \u2014 which is itself the story of how EU climate-industrial policy has shifted. Covers energy-intensive industries, net-zero technologies and automotive, and sets a target of raising manufacturing to 20% of EU GDP by 2035, from 14.3% in 2024. It is the main legislative instrument under the Clean Industrial Deal, the Commission\u2019s February 2025 action plan \u2014 which is a communication rather than a legal act, and so does not appear on this map in its own right. In Parliament the file is handled jointly by the industry, trade and internal market committees, with three co-rapporteurs \u2014 Christophe Grudler (Renew, ITRE), Anna Cavazzini (Greens/EFA) and Pierre Jouvet (S&D) \u2014 whose draft report proposes a narrower, opt-in approach to when third-country content counts as equivalent to EU origin. In Council the contested points are the same: which partner countries and foreign-owned companies qualify under the \u2018Made in EU\u2019 rules, and the low-carbon requirements for products bought with public money; EU deputy ambassadors debated both on 11 November 2026.",
  rel:[["rl","nzia"],["rl","ets"],["rl","crma"]]},
@@ -891,6 +939,10 @@ function placeTimeline(){
 }
 function fitView(){
   if(mode==="force"){ view={x:0,y:0,k:1}; return; }
+  if(W<600){ /* phones: fit the lanes to the height and open on the most recent years */
+    const k=Math.max(0.2,Math.min(1.2,(H-30)/(TL_H+200)));
+    view={k, x:(W/2-8)/k-(TL_W/2+34)-200/k, y:-26}; return;
+  }
   const k=Math.min((W-40)/(TL_W+470), (H-40)/(TL_H+200));
   // shift left so the lane labels on the right stay on screen
   view={x:-150, y:-26, k:Math.max(0.2,Math.min(2,k))};
@@ -1073,52 +1125,85 @@ function loop(){ step(); draw(); requestAnimationFrame(loop); }
 loop();
 
 // ------------------------------------------------ hit testing & interaction
-function pick(px,py){
-  const w=toWorld(px,py);
+function pick(px,py,tol){
+  const w=toWorld(px,py), extra=Math.max(6,(tol||6)/view.k);
   let best=null,bd=1e9;
   L.forEach(d=>{
     if(!visible(d)) return;
     const dist=Math.hypot(d.x-w.x, d.y-w.y);
-    if(dist<d.r+6 && dist<bd){bd=dist;best=d;}
+    if(dist<d.r+extra && dist<bd){bd=dist;best=d;}
   });
   return best;
 }
 const tip=document.getElementById("tip");
+/* Pointer handling for mouse, pen and touch. One finger pans (a tap opens an act), two fingers pinch-zoom;
+   with a mouse, nodes can be dragged and the wheel zooms. A small movement threshold keeps taps from
+   being read as drags. */
+const ptrs=new Map(); let pinch=null, downAt=null, coarse=false;
+const relPt=ev=>{const r=cv.getBoundingClientRect(); return {x:ev.clientX-r.left, y:ev.clientY-r.top};};
+function zoomAt(px,py,k){
+  const before=toWorld(px,py);
+  view.k=Math.max(0.1,Math.min(3.5,k));
+  const after=toWorld(px,py);
+  view.x+=after.x-before.x; view.y+=after.y-before.y; 
+}
+cv.addEventListener("pointerdown",ev=>{
+  coarse = ev.pointerType!=="mouse";
+  const p=relPt(ev); try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+  ptrs.set(ev.pointerId,p);
+  if(ptrs.size===2){
+    const [a,b]=[...ptrs.values()];
+    pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1, k:view.k, mx:(a.x+b.x)/2, my:(a.y+b.y)/2};
+    dragNode=null; panning=false; moved=true; tip.style.opacity=0; return;
+  }
+  if(ptrs.size>2) return;
+  moved=false; downAt=p; last=p;
+  const h=pick(p.x,p.y,coarse?22:6);
+  if(h && !coarse){ dragNode=h; } else { panning=true; cv.classList.add("drag"); }
+});
 cv.addEventListener("pointermove",ev=>{
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  if(dragNode){
-    const w=toWorld(px,py); dragNode.x=w.x; dragNode.y=w.y; moved=true; return;
+  const p=relPt(ev);
+  if(ptrs.has(ev.pointerId)) ptrs.set(ev.pointerId,p);
+  if(pinch && ptrs.size>=2){
+    const [a,b]=[...ptrs.values()];
+    const d=Math.hypot(a.x-b.x,a.y-b.y)||1, mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    view.x+=(mx-pinch.mx)/view.k; view.y+=(my-pinch.my)/view.k; pinch.mx=mx; pinch.my=my;
+    zoomAt(mx,my,pinch.k*d/pinch.d); return;
   }
-  if(panning){
-    view.x+=(px-last.x)/view.k; view.y+=(py-last.y)/view.k;
-    last={x:px,y:py}; moved=true; return;
-  }
-  const h=pick(px,py);
+  const far = downAt && Math.hypot(p.x-downAt.x,p.y-downAt.y) > (coarse?10:3);
+  if(dragNode){ if(!moved && !far) return; const w=toWorld(p.x,p.y); dragNode.x=w.x; dragNode.y=w.y; moved=true; return; }
+  if(panning){ if(!moved && !far) return;  view.x+=(p.x-last.x)/view.k; view.y+=(p.y-last.y)/view.k; last=p; moved=true; return; }
+  if(ev.pointerType!=="mouse") return;
+  const h=pick(p.x,p.y,6);
   if(h!==hover){ hover=h; cv.style.cursor=h?"pointer":"grab"; }
   if(h){
     tip.textContent=`${h.num} — ${h.title}`;
-    tip.style.left=(px+14)+"px"; tip.style.top=(py+14)+"px"; tip.style.opacity=1;
+    tip.style.left=Math.min(p.x+14, W-tip.offsetWidth-8)+"px"; tip.style.top=(p.y+14)+"px"; tip.style.opacity=1;
   } else tip.style.opacity=0;
 });
-cv.addEventListener("pointerdown",ev=>{
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  cv.setPointerCapture(ev.pointerId); moved=false;
-  const h=pick(px,py);
-  if(h){ dragNode=h; } else { panning=true; last={x:px,y:py}; cv.classList.add("drag"); }
-});
-cv.addEventListener("pointerup",ev=>{
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  if(!moved){ const h=pick(px,py); h ? open(h) : close(); }
-  dragNode=null; panning=false; cv.classList.remove("drag");
-});
+function endPointer(ev,cancelled){
+  const p=relPt(ev); ptrs.delete(ev.pointerId);
+  if(pinch){
+    if(ptrs.size<2){ pinch=null;
+      if(ptrs.size===1){ const q=[...ptrs.values()][0]; last=q; downAt=q; panning=true; } else { panning=false; downAt=null; cv.classList.remove("drag"); } }
+    return;
+  }
+  if(ptrs.size>0) return;
+  if(!cancelled && !moved){ const h=pick(p.x,p.y,coarse?22:6); if(h){ hover=h; open(h); } else close(); }
+  dragNode=null; panning=false; downAt=null; cv.classList.remove("drag");
+}
+cv.addEventListener("pointerup",ev=>endPointer(ev,false));
+cv.addEventListener("pointercancel",ev=>endPointer(ev,true));
 cv.addEventListener("wheel",ev=>{
   ev.preventDefault();
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  const before=toWorld(px,py);
-  view.k=Math.max(0.25,Math.min(3.5, view.k*(ev.deltaY<0?1.12:1/1.12)));
-  const after=toWorld(px,py);
-  view.x+=after.x-before.x; view.y+=after.y-before.y;
+  const p=relPt(ev);
+  zoomAt(p.x,p.y, view.k*(ev.deltaY<0?1.12:1/1.12));
 },{passive:false});
+document.getElementById("zin").onclick=()=>zoomAt(W/2,H/2,view.k*1.3);
+document.getElementById("zout").onclick=()=>zoomAt(W/2,H/2,view.k/1.3);
+const barEl=document.querySelector(".bar"), barTog=document.getElementById("barTog");
+barTog.onclick=()=>{ const o=barEl.classList.toggle("open"); barTog.setAttribute("aria-expanded",o); barTog.textContent=o?"Done":"Filters"; setTimeout(()=>window.dispatchEvent(new Event("resize")),30); };
+
 
 // ------------------------------------------------ detail panel
 const panel=document.getElementById("panel");
@@ -1220,11 +1305,13 @@ document.getElementById("reset").onclick=()=>{
 
 // ------------------------------------------------ layout mode
 const hintEl=document.querySelector("#legend .hint");
+const legend=document.getElementById("legend"), legTog=document.getElementById("legTog");
+legTog.onclick=()=>{ const o=legend.classList.toggle("open"); legTog.setAttribute("aria-expanded",o); legTog.textContent=o?"Hide legend":"Legend"; };
 const HINTS={
-  force:`Click a node for detail. Drag to reposition, scroll to zoom, drag the background to pan.
+  force:`Click or tap a node for detail. Drag to reposition, scroll or pinch to zoom, drag the background to pan.
          Node size reflects how many other acts connect to it.`,
   timeline:`Nodes are anchored to their year of adoption and grouped into policy-area lanes, so the
-            amendment arrows run left to right through time. Scroll to zoom, drag the background to pan.`
+            amendment arrows run left to right through time. Scroll or pinch to zoom, drag the background to pan.`
 };
 function setMode(m){
   if(m===mode) return;
@@ -1243,6 +1330,7 @@ document.getElementById("mTime").onclick=()=>setMode("timeline");
 const introEl=document.getElementById("intro"), scrim=document.getElementById("scrim");
 function showIntro(v){ introEl.classList.toggle("on",v); scrim.classList.toggle("on",v); }
 document.getElementById("introClose").onclick=()=>showIntro(false);
+document.getElementById("introX").onclick=()=>showIntro(false);
 document.getElementById("about").onclick=()=>showIntro(true);
 scrim.onclick=()=>showIntro(false);
 addEventListener("keydown",e=>{ if(e.key==="Escape" && introEl.classList.contains("on")) showIntro(false); });

@@ -152,6 +152,50 @@
     #legend .tog{display:block;border:0;background:none;font:inherit;font-size:12.5px;color:var(--accent);padding:0;cursor:pointer}
     #legend:not(.open) .row,#legend:not(.open) .hint{display:none}
   }
+
+  /* ===== touch & small screens (Dec 2026) ===== */
+  canvas{touch-action:none;-webkit-user-select:none;user-select:none}
+  #zoomer{position:absolute;right:14px;bottom:14px;z-index:6;display:flex;flex-direction:column;
+          background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(20,24,31,.08)}
+  #zoomer button{border:0;background:#fff;font:600 20px/1 -apple-system,Segoe UI,sans-serif;width:40px;height:40px;
+                 color:var(--ink);cursor:pointer;padding:0}
+  #zoomer button+button{border-top:1px solid var(--line)}
+  #zoomer button:hover{background:#f2f5f9}
+  #scrim{position:fixed}
+  #intro{position:fixed;max-height:calc(100vh - 32px)}
+  @supports (height:100dvh){ html,body{height:100dvh} #intro{max-height:calc(100dvh - 32px)} }
+  #barTog{display:none}
+  #intro .x{display:none;position:sticky;top:0;float:right;margin:-6px -6px 0 8px;border:0;background:#fff;
+            font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:8px}
+  @media (max-width:600px){
+    header{padding-top:9px !important;padding-bottom:9px !important;gap:6px 10px !important}
+    header h1{font-size:15.5px !important}
+    header .tagline{display:none !important}
+    header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    header .links,header .top .links,header span.links{gap:6px !important;flex-wrap:nowrap !important;overflow-x:auto;max-width:100%;
+                  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    header .links::-webkit-scrollbar{display:none}
+    header a{font-size:12px !important;padding:3px 8px !important;white-space:nowrap !important}
+    header a[aria-current]{display:none}
+    .bar{padding:7px 12px !important;gap:6px !important;row-gap:6px !important}
+    .bar:not(.open) > :not(.keep){display:none !important}
+    .bar.open{max-height:55vh;overflow:auto}
+    #barTog{display:inline-block}
+    .bar .seg button{padding:6px 10px}
+    .bar input[type=search]{flex:1 1 90px;min-width:0}
+    #intro{width:auto;left:12px;right:12px;top:12px;bottom:auto;transform:none;max-width:none;
+           padding:18px 18px 16px;border-radius:12px}
+    #intro h2{font-size:17px;margin-bottom:10px}
+    #intro p{font-size:13.5px;line-height:1.55;margin-bottom:10px}
+    #intro .foot{margin-top:14px;padding-top:12px}
+    #intro .btn{width:100%;padding:11px 18px}
+    #intro .x{display:block}
+    #panel{top:10px;left:10px;right:10px;max-height:calc(100% - 20px);padding:16px 16px}
+    #legend{left:10px;bottom:10px;max-width:calc(100% - 80px)}
+    #legend .tog{display:block;border:0;background:none;font:inherit;font-size:12.5px;color:var(--accent);padding:0;cursor:pointer}
+    #legend:not(.open) .row,#legend:not(.open) .hint{display:none}
+    #zoomer{right:10px;bottom:10px}
+  }
 </style>
 </head>
 <body>
@@ -167,7 +211,7 @@
 </header>
 
 <div class="bar">
-  <span class="seg">
+  <span class="seg keep">
     <button id="mNet">Network</button><button id="mTime" class="on">Timeline</button>
   </span>
   <span class="seg" id="lvlSeg" role="group" aria-label="How much detail to show">
@@ -176,7 +220,8 @@
   <span class="seg" id="renSeg" role="group" aria-label="Renewable energy focus">
     <span class="lbl">Renewables</span><button data-ren="hi" title="Ring every act with renewable energy content and fade the rest">Highlight</button><button data-ren="only" title="Show only acts with renewable energy content">Only</button><button data-ren="off" title="Treat every act the same">Off</button>
   </span>
-  <input type="search" id="q" placeholder="Search legislation…">
+  <input type="search" id="q" class="keep" placeholder="Search legislation…">
+  <button class="btn keep" id="barTog" aria-expanded="false">Filters</button>
   <select id="dom"></select>
   <span class="chip" data-st="g"><span class="dot" style="background:var(--green)"></span>In force, unamended</span>
   <span class="chip" data-st="y"><span class="dot" style="background:var(--yellow)"></span>In force, amended</span>
@@ -187,7 +232,7 @@
   <button class="btn" id="csv">Download CSV</button>
   <div class="spacer"></div>
   <span class="count" id="count"></span>
-  <span class="count" style="margin-left:14px">Updated 8 Dec 2026</span>
+  <span class="count" style="margin-left:14px">Updated 10 Dec 2026</span>
 </div>
 
 <div id="wrap">
@@ -196,9 +241,11 @@
      number, title, year, policy area, status, renewables relevance, EUR-Lex link and the relations between them —
      are available as a CSV file from the &ldquo;Download CSV&rdquo; button in the toolbar above.</p>
   <div id="tip"></div>
+  <div id="zoomer"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
 
   <div id="scrim"></div>
   <div id="intro">
+    <button class="x" id="introX" aria-label="Close">×</button>
     <h2>About this map</h2>
     <p>This is the companion to the <a href="legislation.html">climate
        legislation map</a>. That map deliberately keeps to acts whose primary objective is climate change,
@@ -516,9 +563,9 @@ const L = [
  sum:"Sets interoperability requirements and common procedures for access to the data needed to switch electricity supplier, so that the technical switch can be completed within 24 hours in every member state by the end of 2026, as the Electricity Market Directive requires. Adopted on 14 April 2026 as the one binding element of the Citizens Energy Package, which is otherwise a communication and four recommendations.",
  rel:[["im","emdir"]]},
 {id:"p_bills", lvl:1, num:"COM(2026) 600", title:"Future-proofing electricity bills: network charges, taxation, smart meters", yr:2026, dom:"mk", st:"p",
- prop:"Tabled 17 July 2026 · procedure 2026/0203(COD) · with the Electrification Action Plan · in Council working party · contested at the Energy Council of 29 October 2026 · presidency aiming for a general approach at the Energy Council of 10 December 2026",
+ prop:"Tabled 17 July 2026 · procedure 2026/0203(COD) · with the Electrification Action Plan · contested at the Energy Council of 29 October 2026 · presidency compromise for a general approach (ST 16449/26) before the Energy Council of 10 December 2026",
  url:"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026PC0600",
- sum:"Would amend the Electricity Market Regulation to lower system costs and support electrification: cost-reflective network tariffs with locational and time-of-use signals, a smart meter rollout to at least 50% of final customers by 2030 and 75% by 2033, a framework for sharing grid data, a principle that electricity should be taxed less heavily than natural gas, and scope for regulators to prioritise mature projects in congested grids. The tax principle is the Commission's route around the stalled Energy Taxation Directive recast. In Council it has run into resistance: the Irish presidency circulated compromise texts on 29 September and 2 October 2026, and member states have challenged the harmonisation of national network-charge methodologies through Commission guidelines (Luxembourg, Austria, Poland, France), the legal basis of the taxation element (Finland, Poland, Sweden, Italy) and the naming of specific user categories for preferential tariffs (Hungary, France, Portugal). At the Energy Council of 29 October 2026 the resistance hardened: more than a dozen member states — Germany, Italy, Poland, Czechia, Slovakia, Bulgaria, Romania, Croatia, Hungary, Finland, Malta, Latvia and Estonia among them — asked for the tax provision to be dropped, arguing it belongs in the unanimity-bound Energy Taxation Directive rather than in a file decided by qualified majority, while Italy, France, Germany, Slovakia, Poland, Spain and Finland objected to common grid-charge rules being set without a fresh mandate. Finland's parliament found a breach of subsidiarity. Spain, Denmark and Luxembourg backed the Commission, which says its own and the Council's legal services cleared the legal basis. A third compromise was due at the energy working party on 10 November and the presidency is aiming for agreement in December.",
+ sum:"Would amend the Electricity Market Regulation to lower system costs and support electrification: cost-reflective network tariffs with locational and time-of-use signals, a smart meter rollout to at least 50% of final customers by 2030 and 75% by 2033, a framework for sharing grid data, a principle that electricity should be taxed less heavily than natural gas, and scope for regulators to prioritise mature projects in congested grids. The tax principle is the Commission's route around the stalled Energy Taxation Directive recast. In Council it has run into resistance: the Irish presidency circulated compromise texts on 29 September and 2 October 2026, and member states have challenged the harmonisation of national network-charge methodologies through Commission guidelines (Luxembourg, Austria, Poland, France), the legal basis of the taxation element (Finland, Poland, Sweden, Italy) and the naming of specific user categories for preferential tariffs (Hungary, France, Portugal). At the Energy Council of 29 October 2026 the resistance hardened: more than a dozen member states — Germany, Italy, Poland, Czechia, Slovakia, Bulgaria, Romania, Croatia, Hungary, Finland, Malta, Latvia and Estonia among them — asked for the tax provision to be dropped, arguing it belongs in the unanimity-bound Energy Taxation Directive rather than in a file decided by qualified majority, while Italy, France, Germany, Slovakia, Poland, Spain and Finland objected to common grid-charge rules being set without a fresh mandate. Finland's parliament found a breach of subsidiarity. Spain, Denmark and Luxembourg backed the Commission, which says its own and the Council's legal services cleared the legal basis. A third compromise went to the energy working party on 10 November, and the presidency's text for a general approach, put to energy ministers on 10 December 2026, leaves out the taxation provision altogether; Finland, among others, announced its support. The outcome of the meeting will be added once it is published.",
  ren:"Connection prioritisation in congested grids and flexibility-based tariffs decide how quickly new renewable capacity can connect and how much of it is curtailed.",
  rel:[["am","emreg"],["rl","etd"],["rl","p_etd"]]},
 {id:"tene13", lvl:3, num:"Reg. (EU) No 347/2013", title:"TEN-E Regulation (2013)", yr:2013, dom:"mk", st:"r", cm:1,
@@ -1136,6 +1183,11 @@ function fitView(){
   ctx.font="600 13px -apple-system,Segoe UI,sans-serif";
   const labW=Math.max(...domKeys.map(k=>ctx.measureText(DOMS[k].label).width))+34+18;
   const x0=tx(YR0)-50, x1=tx(YR1)+46, y0=ty(domKeys[0])-62, y1=ty(domKeys[domKeys.length-1])+84;
+  if(W<600){ /* phones: fit the lanes to the height so acts stay large enough to tap, and open on the most
+                recent years; pan left for the older ones */
+    const k=Math.max(0.2,Math.min(1.2,(H-24)/(y1-y0)));
+    view={k, x:(W/2-12)/k-x1, y:-(y0+y1)/2}; return;
+  }
   const k=Math.max(0.2,Math.min(2, Math.min((W-24-labW)/(x1-x0), (H-24)/(y1-y0))));
   view={k, x:(12-W/2)/k-x0, y:-(y0+y1)/2};
 }
@@ -1314,47 +1366,85 @@ function loop(){ step(); draw(); requestAnimationFrame(loop); }
 loop();
 
 // ------------------------------------------------ hit testing & interaction
-function pick(px,py){
-  const w=toWorld(px,py);
+function pick(px,py,tol){
+  const w=toWorld(px,py), extra=Math.max(6,(tol||6)/view.k);
   let best=null,bd=1e9;
   L.forEach(d=>{
     if(!visible(d)) return;
     const dist=Math.hypot(d.x-w.x, d.y-w.y);
-    if(dist<d.r+6 && dist<bd){bd=dist;best=d;}
+    if(dist<d.r+extra && dist<bd){bd=dist;best=d;}
   });
   return best;
 }
 const tip=document.getElementById("tip");
+/* Pointer handling for mouse, pen and touch. One finger pans (a tap opens an act), two fingers pinch-zoom;
+   with a mouse, nodes can be dragged and the wheel zooms. A small movement threshold keeps taps from
+   being read as drags. */
+const ptrs=new Map(); let pinch=null, downAt=null, coarse=false;
+const relPt=ev=>{const r=cv.getBoundingClientRect(); return {x:ev.clientX-r.left, y:ev.clientY-r.top};};
+function zoomAt(px,py,k){
+  const before=toWorld(px,py);
+  view.k=Math.max(0.1,Math.min(3.5,k));
+  const after=toWorld(px,py);
+  view.x+=after.x-before.x; view.y+=after.y-before.y; userMoved=true;
+}
+cv.addEventListener("pointerdown",ev=>{
+  coarse = ev.pointerType!=="mouse";
+  const p=relPt(ev); try{cv.setPointerCapture(ev.pointerId);}catch(e){}
+  ptrs.set(ev.pointerId,p);
+  if(ptrs.size===2){
+    const [a,b]=[...ptrs.values()];
+    pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1, k:view.k, mx:(a.x+b.x)/2, my:(a.y+b.y)/2};
+    dragNode=null; panning=false; moved=true; tip.style.opacity=0; return;
+  }
+  if(ptrs.size>2) return;
+  moved=false; downAt=p; last=p;
+  const h=pick(p.x,p.y,coarse?22:6);
+  if(h && !coarse){ dragNode=h; } else { panning=true; cv.classList.add("drag"); }
+});
 cv.addEventListener("pointermove",ev=>{
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  if(dragNode){ const w=toWorld(px,py); dragNode.x=w.x; dragNode.y=w.y; moved=true; return; }
-  if(panning){ userMoved=true; view.x+=(px-last.x)/view.k; view.y+=(py-last.y)/view.k; last={x:px,y:py}; moved=true; return; }
-  const h=pick(px,py);
+  const p=relPt(ev);
+  if(ptrs.has(ev.pointerId)) ptrs.set(ev.pointerId,p);
+  if(pinch && ptrs.size>=2){
+    const [a,b]=[...ptrs.values()];
+    const d=Math.hypot(a.x-b.x,a.y-b.y)||1, mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    view.x+=(mx-pinch.mx)/view.k; view.y+=(my-pinch.my)/view.k; pinch.mx=mx; pinch.my=my;
+    zoomAt(mx,my,pinch.k*d/pinch.d); return;
+  }
+  const far = downAt && Math.hypot(p.x-downAt.x,p.y-downAt.y) > (coarse?10:3);
+  if(dragNode){ if(!moved && !far) return; const w=toWorld(p.x,p.y); dragNode.x=w.x; dragNode.y=w.y; moved=true; return; }
+  if(panning){ if(!moved && !far) return; userMoved=true; view.x+=(p.x-last.x)/view.k; view.y+=(p.y-last.y)/view.k; last=p; moved=true; return; }
+  if(ev.pointerType!=="mouse") return;
+  const h=pick(p.x,p.y,6);
   if(h!==hover){ hover=h; cv.style.cursor=h?"pointer":"grab"; }
   if(h){
     tip.textContent=`${h.num} — ${h.title}`;
-    tip.style.left=Math.min(px+14, W-tip.offsetWidth-8)+"px"; tip.style.top=(py+14)+"px"; tip.style.opacity=1;
+    tip.style.left=Math.min(p.x+14, W-tip.offsetWidth-8)+"px"; tip.style.top=(p.y+14)+"px"; tip.style.opacity=1;
   } else tip.style.opacity=0;
 });
-cv.addEventListener("pointerdown",ev=>{
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  cv.setPointerCapture(ev.pointerId); moved=false;
-  const h=pick(px,py);
-  if(h){ dragNode=h; } else { panning=true; last={x:px,y:py}; cv.classList.add("drag"); }
-});
-cv.addEventListener("pointerup",ev=>{
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  if(!moved){ const h=pick(px,py); h ? open(h) : close(); }
-  dragNode=null; panning=false; cv.classList.remove("drag");
-});
+function endPointer(ev,cancelled){
+  const p=relPt(ev); ptrs.delete(ev.pointerId);
+  if(pinch){
+    if(ptrs.size<2){ pinch=null;
+      if(ptrs.size===1){ const q=[...ptrs.values()][0]; last=q; downAt=q; panning=true; } else { panning=false; downAt=null; cv.classList.remove("drag"); } }
+    return;
+  }
+  if(ptrs.size>0) return;
+  if(!cancelled && !moved){ const h=pick(p.x,p.y,coarse?22:6); if(h){ hover=h; open(h); } else close(); }
+  dragNode=null; panning=false; downAt=null; cv.classList.remove("drag");
+}
+cv.addEventListener("pointerup",ev=>endPointer(ev,false));
+cv.addEventListener("pointercancel",ev=>endPointer(ev,true));
 cv.addEventListener("wheel",ev=>{
-  ev.preventDefault(); userMoved=true;
-  const r=cv.getBoundingClientRect(), px=ev.clientX-r.left, py=ev.clientY-r.top;
-  const before=toWorld(px,py);
-  view.k=Math.max(0.25,Math.min(3.5, view.k*(ev.deltaY<0?1.12:1/1.12)));
-  const after=toWorld(px,py);
-  view.x+=after.x-before.x; view.y+=after.y-before.y;
+  ev.preventDefault();
+  const p=relPt(ev);
+  zoomAt(p.x,p.y, view.k*(ev.deltaY<0?1.12:1/1.12));
 },{passive:false});
+document.getElementById("zin").onclick=()=>zoomAt(W/2,H/2,view.k*1.3);
+document.getElementById("zout").onclick=()=>zoomAt(W/2,H/2,view.k/1.3);
+const barEl=document.querySelector(".bar"), barTog=document.getElementById("barTog");
+barTog.onclick=()=>{ const o=barEl.classList.toggle("open"); barTog.setAttribute("aria-expanded",o); barTog.textContent=o?"Done":"Filters"; setTimeout(()=>window.dispatchEvent(new Event("resize")),30); };
+
 
 // ------------------------------------------------ detail panel
 const panel=document.getElementById("panel");
@@ -1474,10 +1564,10 @@ document.getElementById("reset").onclick=()=>{
 // ------------------------------------------------ layout mode
 const hintEl=document.querySelector("#legend .hint");
 const HINTS={
-  force:`Click a node for detail. Drag to reposition, scroll to zoom, drag the background to pan.
+  force:`Click or tap a node for detail. Drag to reposition, scroll or pinch to zoom, drag the background to pan.
          Node size reflects how many other acts connect to it.`,
   timeline:`Nodes are anchored to their year of adoption and grouped into policy-area lanes, so the
-            amendment arrows run left to right through time. Scroll to zoom, drag the background to pan.`
+            amendment arrows run left to right through time. Scroll or pinch to zoom, drag the background to pan.`
 };
 function setMode(m){
   if(m===mode) return;
@@ -1498,6 +1588,7 @@ legTog.onclick=()=>{ const o=legend.classList.toggle("open"); legTog.setAttribut
 const introEl=document.getElementById("intro"), scrim=document.getElementById("scrim");
 function showIntro(v){ introEl.classList.toggle("on",v); scrim.classList.toggle("on",v); }
 document.getElementById("introClose").onclick=()=>showIntro(false);
+document.getElementById("introX").onclick=()=>showIntro(false);
 document.getElementById("about").onclick=()=>showIntro(true);
 scrim.onclick=()=>showIntro(false);
 addEventListener("keydown",e=>{ if(e.key==="Escape" && introEl.classList.contains("on")) showIntro(false); });
