@@ -140,6 +140,21 @@ header a.xnav{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5p
   color:#eaf7fb;font-weight:600;font-size:13px}
 header a.xnav:hover{background:rgba(10,147,181,.55);color:#fff;border-color:#5fd0e8}
 header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:0 0 auto}
+  /* explanatory figures (11 Dec 2026) */
+  .fig{margin:16px 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{display:block;width:100%;min-width:680px;height:auto}
+  .figcap{font-size:12.5px;color:var(--muted);margin:6px 0 16px;max-width:960px}
+  .figkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .figkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .figseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+  .figseg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+  .figseg button+button{border-left:1px solid var(--line)}
+  .figseg button.on{background:var(--accent);color:#fff;font-weight:600}
+  .figseg button:not(.on):hover{background:#f2f5f9;color:var(--ink)}
+  .figctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .figctl input[type=range]{width:200px;vertical-align:middle}
+  @media (max-width:600px){.fig svg{min-width:620px}.figctl input[type=range]{width:150px}
+    .fig+.figcap::before{content:"Swipe sideways to see the whole figure. ";font-weight:600;color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -321,6 +336,15 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
         </tbody>
       </table>
     </div>
+    <h3 style="font-size:14.5px;margin:20px 0 6px">How they add up for one member state</h3>
+    <p class="sub">Every year, emissions are set against the annual emission allocations. Below the line is a
+       surplus, which can be banked; above it is a
+       shortfall, which has to be closed with the flexibilities. Whatever is still open is carried into the next year
+       with an 8% surcharge, so a gap left alone grows.</p>
+    <div class="figctl"><span class="figseg" id="esSeg">
+      <button data-s="ok" class="on">On track</button><button data-s="flex">Short, covered by flexibilities</button><button data-s="miss">Short, not covered</button></span></div>
+    <div class="chartbox" style="height:360px"><canvas id="esChart"></canvas></div>
+    <p class="figcap" id="esCap"></p>
   </div>
 
   <div class="panel">
@@ -545,7 +569,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     </div>
     <p class="sub">There is no fine and no court case in the first instance. A shortfall is simply carried forward
        with an 8% surcharge, making the following year harder. A member state that is off track must submit a
-       corrective action plan setting out additional measures, a timetable and the expected reductions.</p>
+       corrective action plan setting out additional measures, a timetable and the expected reductions. The
+       <a href="#flex">Flexibilities</a> tab draws how a gap left open compounds.</p>
     <div class="warn"><strong>The real check is every five years.</strong> The Commission reports annually on
       progress, but a comprehensive review of emissions reports and a formal compliance check happen on a
       five-year cycle, aligned with the Paris Agreement's global stocktake rhythm. That means a member state can
@@ -679,13 +704,13 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
 
   <footer>
     Compiled from Commission sources, August 2026; no substantive change in the September 2026 review. Orientation only, not legal advice.
-  <br><span class="stamp"><strong>Last updated 6 November 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
+  <br><span class="stamp"><strong>Last updated 11 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
 </section>
 
 
   <div class="sitefoot">
     <span>EU Climate Policy Explorer · an independent, non-commercial resource</span>
-    <span><strong>Last updated 6 November 2026</strong> · <a href="changelog.html">what changed</a></span>
+    <span><strong>Last updated 11 December 2026</strong> · <a href="changelog.html">what changed</a></span>
   </div>
 </div>
 
@@ -979,6 +1004,65 @@ new Chart(document.getElementById("flexChart"),{type:"bar",
     bar.appendChild(btn);
     box.parentNode.insertBefore(bar, box.nextSibling);
   });
+})();
+</script>
+<script>
+// ---------------------------------------------------------------- compliance balance, illustrative (11 Dec 2026)
+(function(){
+  const cv=document.getElementById("esChart"); if(!cv||typeof Chart==="undefined") return;
+  const Y=[2021,2022,2023,2024,2025,2026,2027,2028,2029,2030];
+  const A=[88,86,84,82,80,78,76,74,72,70];                    // annual emission allocations, index 2005 = 100
+  const SC={
+    ok:{E:[86,84,82,80,78,75,73,71,69,66],lul:0,tr:0,
+        cap:"<strong>On track.</strong> Emissions stay below the allocations every year, and the unused allocations are banked."},
+    flex:{E:[86,85,83,81,79,78,77,76,75,74],lul:2,tr:2,
+        cap:"<strong>Short, covered by flexibilities.</strong> Emissions fall more slowly than the allocations. The surplus banked in the early years covers 2027–2029; in 2030 the state uses LULUCF credits and buys allocations from another member state."},
+    miss:{E:[86,85,84,83,82,81,80,79,78,77],lul:0,tr:0,
+        cap:"<strong>Short, not covered.</strong> The banked surplus runs out in 2025. From 2026 whatever is not covered is added to the next year's emissions × 1.08 (dark red), so the gap keeps growing even though the state's own emissions are falling and its yearly shortfall (bright red) rises only slowly."}
+  };
+  let chart;
+  function run(k){
+    const s=SC[k]; let bank=0, carried=0; const seg={own:[],surp:[],bank:[],lul:[],tr:[],unc:[],car:[],tot:[]};
+    Y.forEach((y,i)=>{
+      const e=s.E[i]+carried, a=A[i]; let gap=e-a;
+      seg.own.push(Math.min(e,a)); seg.tot.push(+e.toFixed(2));
+      if(gap<=0){bank+=-gap; seg.surp.push(-gap); seg.bank.push(0); seg.lul.push(0); seg.tr.push(0); seg.unc.push(0); seg.car.push(0); carried=0; return;}
+      seg.surp.push(0);
+      const b=Math.min(gap,bank); bank-=b; gap-=b; seg.bank.push(b);
+      const l=y===2030?Math.min(gap,s.lul):0; gap-=l; seg.lul.push(l);
+      const t=y===2030?Math.min(gap,s.tr):0; gap-=t; seg.tr.push(t);
+      const cp=Math.min(gap,carried); seg.car.push(cp); seg.unc.push(gap-cp); carried=gap*1.08;
+    });
+    return seg;
+  }
+  const r1=v=>(Math.round(v*10)/10).toString();
+  function draw(k){
+    const s=SC[k], g=run(k);
+    [].forEach.call(document.querySelectorAll("#esSeg button"),b=>b.classList.toggle("on",b.dataset.s===k));
+    document.getElementById("esCap").innerHTML=s.cap+" Illustrative: an invented member state, in an index where its 2005 effort-sharing emissions are 100. Real banking and borrowing are capped, LULUCF credits are limited to 131 Mt for all member states together, and the ETS flexibility is open to nine states only; borrowing and the ETS flexibility are not drawn.";
+    const bar=(label,data,c)=>({type:"bar",label,data,backgroundColor:c,stack:"s",borderRadius:2,borderSkipped:false,order:2});
+    const ds=[
+      bar("Unused allocations, banked",g.surp.map(v=>-v),"#9fd8c6"),
+      bar("Gap covered by banked surplus",g.bank,"#16a085"),
+      bar("Gap covered by LULUCF credits",g.lul,"#1f8a5f"),
+      bar("Gap covered by allocations bought",g.tr,"#6b5bd2"),
+      bar("This year's gap, not covered",g.unc,"#c0392b"),
+      bar("Uncovered gap carried in from last year, × 1.08",g.car,"#7b241c")
+    ];
+    const cfg={type:"bar",data:{labels:Y.map(String),datasets:ds},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},
+        plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},
+          tooltip:{mode:"index",intersect:false,filter:i=>Math.abs(i.raw)>0.005,
+            callbacks:{label:c=>c.dataset.label+": "+r1(Math.abs(c.raw)),
+              footer:c=>{const i=c[0].dataIndex, out=["Allocations "+A[i]+" · actual emissions "+s.E[i]];
+                if(g.tot[i]>s.E[i]+0.01) out.push("plus "+r1(g.tot[i]-s.E[i])+" carried from the year before");return out;}}}},
+        scales:{x:{stacked:true,grid:{display:false}},
+          y:{stacked:true,suggestedMin:-4,suggestedMax:8,title:{display:true,text:"Emissions minus allocations, index points"},
+             grid:{color:c=>c.tick.value===0?"#5f6b7a":"#eef1f5",lineWidth:c=>c.tick.value===0?1.5:1}}}}};
+    if(chart){chart.data=cfg.data;chart.options.plugins.tooltip=cfg.options.plugins.tooltip;chart.update();} else chart=new Chart(cv,cfg);
+  }
+  document.getElementById("esSeg").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) draw(b.dataset.s);});
+  draw("ok");
 })();
 </script>
 </body>

@@ -185,6 +185,21 @@ header a.xnav{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5p
   color:#eaf7fb;font-weight:600;font-size:13px}
 header a.xnav:hover{background:rgba(10,147,181,.55);color:#fff;border-color:#5fd0e8}
 header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:0 0 auto}
+  /* explanatory figures (11 Dec 2026) */
+  .fig{margin:16px 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{display:block;width:100%;min-width:680px;height:auto}
+  .figcap{font-size:12.5px;color:var(--muted);margin:6px 0 16px;max-width:960px}
+  .figkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .figkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .figseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+  .figseg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+  .figseg button+button{border-left:1px solid var(--line)}
+  .figseg button.on{background:var(--accent);color:#fff;font-weight:600}
+  .figseg button:not(.on):hover{background:#f2f5f9;color:var(--ink)}
+  .figctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .figctl input[type=range]{width:200px;vertical-align:middle}
+  @media (max-width:600px){.fig svg{min-width:620px}.figctl input[type=range]{width:150px}
+    .fig+.figcap::before{content:"Swipe sideways to see the whole figure. ";font-weight:600;color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -558,6 +573,11 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
            importing without it is not a paperwork problem but a prohibition.</p>
       </div>
     </div>
+    <div class="fig" style="margin-top:14px"><svg viewBox="0 0 900 180" role="img" aria-label="Two bars: the 50-tonne threshold exempts about 90% of importers by number but only 0.87% of embedded emissions" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><defs></defs><text x="188.0" y="42.0" font-size="13" font-weight="700" fill="#14181f" text-anchor="end">Importers</text><text x="188.0" y="58.0" font-size="11" font-weight="400" fill="#5f6b7a" text-anchor="end">by number</text><rect x="200.0" y="28.0" width="612.0" height="26.0" rx="4" fill="#c5cfdc"/><rect x="814.0" y="28.0" width="66.0" height="26.0" rx="4" fill="#0b3d91"/><text x="206.0" y="45.0" font-size="12" font-weight="700" fill="#2e4a7d" text-anchor="start">≈ 90% exempt (≈ 182 000)</text><text x="880.0" y="20.0" font-size="12" font-weight="700" fill="#0b3d91" text-anchor="end">≈ 10% remain</text><text x="188.0" y="124.0" font-size="13" font-weight="700" fill="#14181f" text-anchor="end">Embedded emissions</text><text x="188.0" y="140.0" font-size="11" font-weight="400" fill="#5f6b7a" text-anchor="end">of imported goods</text><rect x="200.0" y="110.0" width="5.9" height="26.0" rx="4" fill="#c5cfdc"/><rect x="207.9" y="110.0" width="672.1" height="26.0" rx="4" fill="#0b3d91"/><text x="200.0" y="102.0" font-size="12" font-weight="700" fill="#5f6b7a" text-anchor="start">0.87% exempt</text><text x="872.0" y="127.0" font-size="12" font-weight="700" fill="#fff" text-anchor="end">99.13% remain in scope</text><text x="200.0" y="170.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">grey: at or below 50 t of CBAM goods a year · navy: above it</text></svg></div>
+    <p class="figcap">The importer share is the Commission's estimate when it proposed the threshold in February
+       2025: about 182 000 importers, mostly small firms and individuals. The emissions share is the first
+       Article 2a(3) assessment of 30 September 2026, for April 2025 to March 2026. The two come from different
+       periods, but the point holds in both: the threshold removes most importers and almost no emissions.</p>
   </div>
 
   <div class="panel">
@@ -624,6 +644,11 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     <h2>The compliance year</h2>
     <p class="sub">The rhythm is retrospective: you import throughout a year, then buy and surrender certificates
        for those imports during the following year.</p>
+    <div class="fig" style="margin-top:0"><svg viewBox="0 0 1000 274" role="img" aria-label="Calendar of the CBAM compliance cycle 2026 to 2028: the certificate price is published quarterly in 2026 and weekly from 2027; goods imported in 2026 are paid for with certificates on sale from February 2027 and surrendered by 30 September 2027; from 2027 declarants must hold certificates for at least half of the year's embedded emissions at the end of each quarter, and surrender by 30 September of the following year" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><defs></defs><rect x="150.0" y="8.0" width="278.0" height="22.0" rx="4" fill="#eef3fb"/><text x="290.0" y="23.5" font-size="12.5" font-weight="700" fill="#2e4a7d" text-anchor="middle">2026</text><rect x="430.0" y="8.0" width="278.0" height="22.0" rx="4" fill="#eef3fb"/><text x="570.0" y="23.5" font-size="12.5" font-weight="700" fill="#2e4a7d" text-anchor="middle">2027</text><rect x="710.0" y="8.0" width="278.0" height="22.0" rx="4" fill="#eef3fb"/><text x="850.0" y="23.5" font-size="12.5" font-weight="700" fill="#2e4a7d" text-anchor="middle">2028</text><path d="M150.0,36 L150.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="153.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q1</text><path d="M220.0,36 L220.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="223.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q2</text><path d="M290.0,36 L290.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="293.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q3</text><path d="M360.0,36 L360.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="363.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q4</text><path d="M430.0,36 L430.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="433.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q1</text><path d="M500.0,36 L500.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="503.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q2</text><path d="M570.0,36 L570.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="573.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q3</text><path d="M640.0,36 L640.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="643.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q4</text><path d="M710.0,36 L710.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="713.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q1</text><path d="M780.0,36 L780.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="783.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q2</text><path d="M850.0,36 L850.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="853.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q3</text><path d="M920.0,36 L920.0,252" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="923.0" y="266.0" font-size="10.5" font-weight="400" fill="#5f6b7a" text-anchor="start">Q4</text><text x="138.0" y="74.0" font-size="12.5" font-weight="700" fill="#14181f" text-anchor="end">Certificate price</text><text x="138.0" y="136.0" font-size="12.5" font-weight="700" fill="#14181f" text-anchor="end">2026 imports</text><text x="138.0" y="204.0" font-size="12.5" font-weight="700" fill="#14181f" text-anchor="end">2027 imports</text><rect x="150.0" y="62.0" width="278.0" height="16.0" rx="4" fill="#e9ecf1"/><text x="156.0" y="74.0" font-size="11" font-weight="600" fill="#5f6b7a" text-anchor="start">quarterly</text><path d="M223.1,58 L223.1,82" fill="none" stroke="#0b3d91" stroke-width="2"/><path d="M293.1,58 L293.1,82" fill="none" stroke="#0b3d91" stroke-width="2"/><path d="M363.1,58 L363.1,82" fill="none" stroke="#0b3d91" stroke-width="2"/><path d="M433.1,58 L433.1,82" fill="none" stroke="#0b3d91" stroke-width="2"/><rect x="430.0" y="62.0" width="560.0" height="16.0" rx="4" fill="#dde6f5"/><text x="440.0" y="74.0" font-size="11" font-weight="600" fill="#2e4a7d" text-anchor="start">weekly</text><rect x="150.0" y="124.0" width="278.0" height="16.0" rx="4" fill="#b9c6dd"/><text x="156.0" y="136.0" font-size="11" font-weight="600" fill="#2e4a7d" text-anchor="start">imports accrue an obligation; nothing to hold yet</text><path d="M453.3,124 l8,8 l-8,8 l-8,-8 z" fill="#1f8a5f"/><text x="453.3" y="156.0" font-size="11" font-weight="600" fill="#1f8a5f" text-anchor="middle">sales open, Feb 2027</text><path d="M639.2,124 l8,8 l-8,8 l-8,-8 z" fill="#c0392b"/><text x="639.2" y="156.0" font-size="11" font-weight="600" fill="#c0392b" text-anchor="middle">declare + surrender by 30 Sep 2027</text><rect x="430.0" y="192.0" width="278.0" height="16.0" rx="4" fill="#b9c6dd"/><circle cx="498.0" cy="200" r="6" fill="#fff" stroke="#d68910" stroke-width="2.4"/><circle cx="568.0" cy="200" r="6" fill="#fff" stroke="#d68910" stroke-width="2.4"/><circle cx="638.0" cy="200" r="6" fill="#fff" stroke="#d68910" stroke-width="2.4"/><circle cx="708.0" cy="200" r="6" fill="#fff" stroke="#d68910" stroke-width="2.4"/><text x="570.0" y="236.0" font-size="11" font-weight="600" fill="#8a5a00" text-anchor="middle">end of each quarter: hold certificates for ≥ 50% of the year's emissions so far</text><path d="M919.2,192 l8,8 l-8,8 l-8,-8 z" fill="#c0392b"/><text x="990.0" y="224.0" font-size="11" font-weight="600" fill="#c0392b" text-anchor="end">declare + surrender by 30 Sep 2028</text><text x="990.0" y="252.0" font-size="11" font-weight="400" fill="#5f6b7a" text-anchor="end">… and the same every year</text></svg></div>
+    <p class="figcap">2026 is the one year with no quarterly holding, because certificates only go on sale in
+       February 2027. From 2027 the holding is measured against everything imported since 1 January, so the base
+       grows through the year. Up to 50% of a year's purchases can be sold back, with a 31 October deadline
+       (see <em>Holding, buying back and cancellation</em> above).</p>
     <div class="tblscroll">
       <table id="calTbl">
         <thead><tr><th class="l">When</th><th class="l">What happens</th></tr></thead>
@@ -921,6 +946,24 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
         </div>
       </div>
     </div>
+    <h3 style="margin-top:18px">The same arithmetic, drawn</h3>
+    <p class="sub">Each bar takes the importer one step down from the emissions in the cement to the certificates it
+       must buy. Switch the route and the year, and set a carbon price paid in China to see the second deduction
+       at work.</p>
+    <div class="figctl">
+      <span class="figseg" id="wfRoute"><button data-r="A" class="on">Route A — default values</button><button data-r="B">Route B — measured values</button></span>
+      <label>Year <select id="wfYear"></select></label>
+      <label>Carbon price paid abroad <input type="range" id="wfCp" min="0" max="90" step="1" value="0">
+        <strong id="wfCpV">€0</strong> per t CO₂e</label>
+    </div>
+    <div class="chartbox" style="height:330px"><canvas id="wfChart"></canvas></div>
+    <div class="cards" id="wfCards" style="margin:14px 0 0"></div>
+    <p class="figcap">1 000 t of grey Portland cement from China, valued at the Q3 2026 certificate price of €82.32
+       in every year, as in the table below. The mark-up on default values and the CBAM factor follow the schedule
+       in force. The foreign carbon price is the net price effectively paid per tonne of embedded emissions, after
+       free allowances and other rebates; it is converted into certificates at the same €82.32 and cannot take the
+       obligation below zero. With default emissions only the Commission's default carbon price may be claimed,
+       so on Route A the slider stands for that figure.</p>
     <h3 style="margin-top:14px">Where the numbers come from</h3>
     <div class="tblscroll">
       <table>
@@ -1448,7 +1491,7 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
 <footer class="wrap" style="padding-bottom:30px">
   Compiled from Commission sources, August 2026; policy status reviewed 26 October 2026. Orientation only — not legal or compliance advice. Verify against
   the Regulation and the Commission's guidance before acting.
-<br><span class="stamp"><strong>Last updated 1 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
+<br><span class="stamp"><strong>Last updated 11 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
 </div>
 
 <script>
@@ -2165,6 +2208,56 @@ run();
     bar.appendChild(btn);
     box.parentNode.insertBefore(bar, box.nextSibling);
   });
+})();
+</script>
+<script>
+// ---------------------------------------------------------------- formula tab: obligation waterfall (11 Dec 2026)
+(function(){
+  const cv=document.getElementById("wfChart"); if(!cv||typeof Chart==="undefined") return;
+  const P=82.32, BM=0.666, CLK=0.80, DV=1.42;
+  const SEE_B=0.040*0.605+CLK*(0.84+0.065*0.605);
+  const MU=y=>y===2026?0.10:(y===2027?0.20:0.30);
+  const ys=Object.keys(CBAMF).map(Number).sort((a,b)=>a-b);
+  const sel=document.getElementById("wfYear");
+  sel.innerHTML=ys.map(y=>`<option${y===2026?" selected":""}>${y}</option>`).join("");
+  let route="A", chart;
+  const n0=v=>Math.round(v).toLocaleString("en-GB").replace(/,/g,"\u202f");
+  function calc(){
+    const y=+sel.value, cf=CBAMF[y], cp=+document.getElementById("wfCp").value;
+    const emb=1000*(route==="A"?DV*(1+MU(y)):SEE_B);
+    const faa=1000*cf*BM*(route==="A"?1:CLK);
+    const after=Math.max(0,emb-faa);
+    const cpd=Math.min(after,emb*cp/P);
+    return {y,cf,cp,emb,faa,cpd,cert:after-cpd};
+  }
+  const labelPlug={id:"wfLbl",afterDatasetsDraw(c){
+    const ctx=c.ctx, m=c.getDatasetMeta(0), d=c.data.datasets[0];
+    ctx.save(); ctx.font="600 12px -apple-system,Segoe UI,Roboto,sans-serif"; ctx.fillStyle="#14181f"; ctx.textAlign="center";
+    m.data.forEach((b,i)=>{const v=d.data[i], h=Math.abs(v[1]-v[0]); const sgn=i===1||i===2?"\u2212":"";
+      ctx.fillText(h<0.5&&sgn?"none":sgn+n0(h)+" t",b.x,Math.min(b.y,b.base)-6);});
+    ctx.restore();}};
+  function draw(){
+    const r=calc();
+    document.getElementById("wfCpV").textContent="\u20ac"+r.cp;
+    const data=[[0,r.emb],[r.emb-r.faa,r.emb],[r.cert,r.cert+r.cpd],[0,r.cert]];
+    const labels=["Embedded emissions",["\u2212 Free allocation","adjustment"],["\u2212 Carbon price","paid abroad"],"= Certificates to buy"];
+    const col=["#0b3d91","#1f8a5f","#6b5bd2","#c0392b"];
+    const cfg={type:"bar",data:{labels,datasets:[{data,backgroundColor:col,borderRadius:4,borderSkipped:false,maxBarThickness:110}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},layout:{padding:{top:22}},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const v=c.raw;return n0(Math.abs(v[1]-v[0]))+" t CO\u2082e";}}}},
+        scales:{y:{beginAtZero:true,max:Math.ceil(1000*DV*1.3/200)*200,title:{display:true,text:"t CO\u2082e"},grid:{color:"#eef1f5"}},x:{grid:{display:false}}}},
+      plugins:[labelPlug]};
+    if(chart){chart.data=cfg.data;chart.update();} else chart=new Chart(cv,cfg);
+    document.getElementById("wfCards").innerHTML=[
+      [n0(r.cert),"certificates to surrender for "+r.y],
+      ["\u20ac"+n0(r.cert*P),"cost at \u20ac82.32 — about \u20ac"+(r.cert*P/1000).toFixed(0)+" per tonne of cement"],
+      [(r.cf*100).toFixed(1)+"%","CBAM factor in "+r.y+(route==="A"?" · mark-up on defaults "+(MU(r.y)*100).toFixed(0)+"%":"")]
+    ].map(k=>`<div class="card"><div class="k">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+  }
+  document.getElementById("wfRoute").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return;
+    route=b.dataset.r; [].forEach.call(e.currentTarget.querySelectorAll("button"),x=>x.classList.toggle("on",x===b)); draw();});
+  sel.addEventListener("change",draw); document.getElementById("wfCp").addEventListener("input",draw);
+  draw();
 })();
 </script>
 </body>

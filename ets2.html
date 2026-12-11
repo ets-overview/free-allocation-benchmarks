@@ -152,6 +152,21 @@ header a.xnav:hover{background:rgba(10,147,181,.55);color:#fff;border-color:#5fd
 header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:0 0 auto}
   .ptb{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #d5dae2;border-radius:999px;background:#fff;color:#39414d;cursor:pointer}
   .ptb.on{background:#6b5bd2;border-color:#6b5bd2;color:#fff}
+  /* explanatory figures (11 Dec 2026) */
+  .fig{margin:16px 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{display:block;width:100%;min-width:680px;height:auto}
+  .figcap{font-size:12.5px;color:var(--muted);margin:6px 0 16px;max-width:960px}
+  .figkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .figkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .figseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+  .figseg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+  .figseg button+button{border-left:1px solid var(--line)}
+  .figseg button.on{background:var(--accent);color:#fff;font-weight:600}
+  .figseg button:not(.on):hover{background:#f2f5f9;color:var(--ink)}
+  .figctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .figctl input[type=range]{width:200px;vertical-align:middle}
+  @media (max-width:600px){.fig svg{min-width:620px}.figctl input[type=range]{width:150px}
+    .fig+.figcap::before{content:"Swipe sideways to see the whole figure. ";font-weight:600;color:var(--ink)}}
 </style></head>
 <body>
 
@@ -303,6 +318,10 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     <p class="sub">The regulated entity is the natural or legal person releasing the fuel for consumption, or in
        some member states the person liable for the excise duty on it. Three consequences follow, and they are the
        things most often misunderstood about this system.</p>
+    <div class="fig" style="margin-top:0"><svg viewBox="0 0 830 322" role="img" aria-label="Comparison of where the obligation, the emissions and the cost sit in ETS 1 and ETS 2: in ETS 1 they sit with the installation; in ETS 2 the obligation sits with the fuel supplier at the point of release for consumption, while the fuel is burned and the cost borne by households, drivers and small businesses" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><defs><marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a96a6"/></marker><marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs><text x="20.0" y="58.0" font-size="14" font-weight="700" fill="#0b3d91" text-anchor="start">ETS 1</text><text x="20.0" y="74.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">installations</text><text x="20.0" y="198.0" font-size="14" font-weight="700" fill="#6b5bd2" text-anchor="start">ETS 2</text><text x="20.0" y="214.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">fuels</text><rect x="120.0" y="30.0" width="300.0" height="70.0" rx="10" fill="#eef3fb" stroke="#c9d7ee"/><text x="270.0" y="56.0" font-size="13" font-weight="700" fill="#14181f" text-anchor="middle">Power plant, steelworks, refinery</text><text x="270.0" y="76.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">burns the fuel, monitors, surrenders allowances</text><rect x="450.0" y="40.0" width="150.0" height="50.0" rx="25" fill="#fff" stroke="#c9d7ee"/><text x="525.0" y="61.0" font-size="12" font-weight="600" fill="#14181f" text-anchor="middle">passed on in the</text><text x="525.0" y="76.0" font-size="12" font-weight="600" fill="#14181f" text-anchor="middle">product price</text><path d="M420,65 L446,65" fill="none" stroke="#8a96a6" stroke-width="1.8" marker-end="url(#aG)"/><path d="M600,65 L626,65" fill="none" stroke="#8a96a6" stroke-width="1.8" marker-end="url(#aG)"/><rect x="630.0" y="40.0" width="150.0" height="50.0" rx="25" fill="#fff" stroke="#c9d7ee"/><text x="705.0" y="61.0" font-size="12" font-weight="600" fill="#14181f" text-anchor="middle">Customers, as far</text><text x="705.0" y="76.0" font-size="12" font-weight="600" fill="#14181f" text-anchor="middle">as the market allows</text><rect x="133.5" y="8.0" width="83.0" height="20.0" rx="10" fill="#0b3d91"/><text x="175.0" y="22.3" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">obligation</text><rect x="231.9" y="8.0" width="76.1" height="20.0" rx="10" fill="#8a96a6"/><text x="270.0" y="22.3" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">emissions</text><rect x="331.2" y="8.0" width="41.6" height="20.0" rx="10" fill="#c0392b"/><text x="352.0" y="22.3" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">cost</text><rect x="120.0" y="160.0" width="150.0" height="76.0" rx="10" fill="#f6f7f9" stroke="#dde2e8"/><text x="195.0" y="190.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">Refinery or</text><text x="195.0" y="206.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">importer</text><path d="M270,198 L296,198" fill="none" stroke="#8a96a6" stroke-width="1.8" marker-end="url(#aG)"/><rect x="300.0" y="160.0" width="150.0" height="76.0" rx="10" fill="#f2f0fc" stroke="#cfc8f3"/><text x="375.0" y="182.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">Tax warehouse</text><text x="375.0" y="198.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">releases fuel for</text><text x="375.0" y="214.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">consumption</text><path d="M450,198 L476,198" fill="none" stroke="#8a96a6" stroke-width="1.8" marker-end="url(#aG)"/><rect x="480.0" y="160.0" width="150.0" height="76.0" rx="10" fill="#f6f7f9" stroke="#dde2e8"/><text x="555.0" y="182.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">Wholesaler,</text><text x="555.0" y="198.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">filling station,</text><text x="555.0" y="214.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">heating-oil dealer</text><path d="M630,198 L656,198" fill="none" stroke="#8a96a6" stroke-width="1.8" marker-end="url(#aG)"/><rect x="660.0" y="160.0" width="150.0" height="76.0" rx="10" fill="#fdf0ee" stroke="#f0c8c1"/><text x="735.0" y="190.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">Household, driver,</text><text x="735.0" y="206.0" font-size="12.5" font-weight="600" fill="#14181f" text-anchor="middle">small business</text><rect x="333.5" y="138.0" width="83.0" height="20.0" rx="10" fill="#6b5bd2"/><text x="375.0" y="152.3" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">obligation</text><rect x="697.0" y="138.0" width="76.1" height="20.0" rx="10" fill="#8a96a6"/><text x="735.0" y="152.3" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">emissions</text><rect x="714.2" y="240.0" width="41.6" height="20.0" rx="10" fill="#c0392b"/><text x="735.0" y="254.3" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">cost</text><text x="375.0" y="262.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="middle">a few thousand regulated entities</text><path d="M380,282 C520,300 640,300 722,270" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aR)"/><text x="560.0" y="310.0" font-size="12" font-weight="400" fill="#c0392b" text-anchor="middle">allowance cost passed down in the fuel price</text></svg></div>
+    <p class="figcap">In some member states the regulated entity is the person liable for excise duty rather than
+       the one releasing the fuel for consumption; either way it sits upstream, where fuel quantities are already
+       measured for tax. The supply chain between the two ends varies.</p>
     <div class="tblscroll">
       <table>
         <thead><tr><th class="l">Question</th><th class="l">ETS 1</th><th class="l">ETS 2</th></tr></thead>
@@ -535,6 +554,10 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
            and the one-year postponement of ETS 2 buys the Fund exactly one more year of head start.</p>
       </div>
     </div>
+    <div class="fig" id="scfFig"><svg viewBox="0 0 910 242" role="img" aria-label="Timeline: the Social Climate Fund runs from 2026 to 2032, while ETS 2 auctions start in 2027 and the carbon price reaches fuel bills on 1 January 2028, a year later than originally legislated" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><defs></defs><rect x="300.0" y="22.0" width="150.0" height="190.0" rx="0" fill="#fdf3e2"/><text x="375.0" y="40.0" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="middle">the Fund's head start</text><text x="375.0" y="55.0" font-size="11.5" font-weight="400" fill="#7a4d00" text-anchor="middle">two years, one of them from the postponement</text><path d="M150.0,66 L150.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="187.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2024</text><path d="M225.0,66 L225.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="262.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2025</text><path d="M300.0,66 L300.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="337.5" y="232.0" font-size="12" font-weight="600" fill="#5f6b7a" text-anchor="middle">2026</text><path d="M375.0,66 L375.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="412.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2027</text><path d="M450.0,66 L450.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="487.5" y="232.0" font-size="12" font-weight="600" fill="#5f6b7a" text-anchor="middle">2028</text><path d="M525.0,66 L525.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="562.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2029</text><path d="M600.0,66 L600.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="637.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2030</text><path d="M675.0,66 L675.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="712.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2031</text><path d="M750.0,66 L750.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="787.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2032</text><path d="M825.0,66 L825.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="862.5" y="232.0" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">2033</text><path d="M900.0,66 L900.0,212" fill="none" stroke="#eef1f5" stroke-width="1"/><text x="20.0" y="98.0" font-size="13.5" font-weight="700" fill="#6b5bd2" text-anchor="start">ETS 2</text><text x="20.0" y="113.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">price on fuel</text><text x="20.0" y="172.0" font-size="13.5" font-weight="700" fill="#1f8a5f" text-anchor="start">Social Climate Fund</text><text x="20.0" y="187.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">money to households</text><rect x="150.0" y="88.0" width="225.0" height="18.0" rx="4" fill="#e7e4f8"/><text x="158.0" y="101.0" font-size="11.5" font-weight="400" fill="#4b3fa0" text-anchor="start">monitoring and reporting only</text><rect x="375.0" y="88.0" width="75.0" height="18.0" rx="4" fill="#cfc8f3"/><text x="412.5" y="101.0" font-size="11.5" font-weight="600" fill="#4b3fa0" text-anchor="middle">auctions</text><rect x="450.0" y="88.0" width="450.0" height="18.0" rx="4" fill="#6b5bd2"/><text x="458.0" y="101.0" font-size="11.5" font-weight="600" fill="#fff" text-anchor="start">carbon price in fuel bills, from 1 January 2028</text><path d="M375.0,80 L375.0,114" fill="none" stroke="#4b3fa0" stroke-width="1.5" stroke-dasharray="3 3"/><text x="375.0" y="76.0" font-size="11" font-weight="400" fill="#4b3fa0" text-anchor="middle">originally 2027</text><path d="M525.0,120 l6,8 l-6,8 l-6,-8 z" fill="#6b5bd2"/><text x="535.0" y="133.0" font-size="11.5" font-weight="400" fill="#4b3fa0" text-anchor="start">first surrender, for 2028</text><rect x="300.0" y="160.0" width="525.0" height="18.0" rx="4" fill="#1f8a5f"/><text x="308.0" y="173.0" font-size="11.5" font-weight="600" fill="#fff" text-anchor="start">2026–2032 · at least €86.7 bn with national co-financing</text><text x="308.0" y="198.0" font-size="11.5" font-weight="400" fill="#5f6b7a" text-anchor="start">renovation, heat pumps, clean mobility, temporary income support</text></svg></div>
+    <p class="figcap">The Fund starts paying in 2026, two years before the carbon price reaches heating and motor
+       fuel. What the head start is worth depends on how quickly member states turn their Social Climate Plans into
+       renovations and new heating systems, which take years, rather than into income support, which is quick.</p>
     <p class="sub">Whether the Fund is large enough is genuinely contested. Set against a system expected to raise
        revenue on the scale of ETS 1 auctioning, €86.7 bn over seven years is a meaningful share but not the whole
        of it, and the distribution between member states follows a formula based on exposure rather than on what
@@ -547,6 +570,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
   <div class="panel">
     <h2>From reporting exercise to carbon price</h2>
     <p class="sub">ETS 2 follows the pattern the ETS has used for every expansion: measure first, oblige later.</p>
+    <div class="fig" id="scfFig2"></div>
+    <p class="figcap">The same timeline is on the <a href="#scf">Social Climate Fund</a> tab, where the timing argument is made.</p>
     <div class="tblscroll">
       <table>
         <thead><tr><th class="l">When</th><th class="l">What happens</th></tr></thead>
@@ -622,14 +647,14 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     </div>
 
     <footer>Compiled from Commission, Council and Union Registry sources, September 2026. An orientation tool,
-      not an official publication — verify against the primary sources before relying on any figure.<br><span class="stamp"><strong>Last updated 28 November 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
+      not an official publication — verify against the primary sources before relying on any figure.<br><span class="stamp"><strong>Last updated 11 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
   </div>
 </section>
 
 
   <div class="sitefoot">
     <span>EU Climate Policy Explorer · an independent, non-commercial resource</span>
-    <span><strong>Last updated 28 November 2026</strong> · <a href="changelog.html">what changed</a></span>
+    <span><strong>Last updated 11 December 2026</strong> · <a href="changelog.html">what changed</a></span>
   </div>
 </div>
 
@@ -1016,6 +1041,10 @@ new Chart(document.getElementById("ets2Chart"),{type:"bar",
     box.parentNode.insertBefore(bar, box.nextSibling);
   });
 })();
+</script>
+<script>
+// copy the ETS 2 / Social Climate Fund timeline into the Timeline tab (11 Dec 2026)
+(function(){var a=document.querySelector("#scfFig svg"),b=document.getElementById("scfFig2"); if(a&&b) b.appendChild(a.cloneNode(true));})();
 </script>
 </body>
 </html>

@@ -149,6 +149,21 @@ header a.xnav{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5p
   color:#eaf7fb;font-weight:600;font-size:13px}
 header a.xnav:hover{background:rgba(10,147,181,.55);color:#fff;border-color:#5fd0e8}
 header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:0 0 auto}
+  /* explanatory figures (11 Dec 2026) */
+  .fig{margin:16px 0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{display:block;width:100%;min-width:680px;height:auto}
+  .figcap{font-size:12.5px;color:var(--muted);margin:6px 0 16px;max-width:960px}
+  .figkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .figkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .figseg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex-wrap:wrap}
+  .figseg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+  .figseg button+button{border-left:1px solid var(--line)}
+  .figseg button.on{background:var(--accent);color:#fff;font-weight:600}
+  .figseg button:not(.on):hover{background:#f2f5f9;color:var(--ink)}
+  .figctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .figctl input[type=range]{width:200px;vertical-align:middle}
+  @media (max-width:600px){.fig svg{min-width:620px}.figctl input[type=range]{width:150px}
+    .fig+.figcap::before{content:"Swipe sideways to see the whole figure. ";font-weight:600;color:var(--ink)}}
 </style>
 </head>
 <body>
@@ -227,6 +242,12 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
       <strong>50%</strong> — voyages departing an EEA port for outside <span class="dim">(Rotterdam to Shanghai)</span><br>
       <strong>50%</strong> — voyages arriving at an EEA port from outside <span class="dim">(Shanghai to Rotterdam)</span>
     </div>
+    <div class="fig"><svg viewBox="0 0 960 420" role="img" aria-label="Schematic of maritime ETS coverage: 100% of emissions on voyages between EEA ports and at berth, 50% on voyages departing or arriving from outside the EEA, counted from the last real port of call when a ship stops at a listed transhipment port, and nothing between two non-EEA ports" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><defs><marker id="aN" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b3d91"/></marker><marker id="aT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a085"/></marker><marker id="aG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa7b8"/></marker></defs><rect x="20" y="30" width="400" height="350" rx="22" fill="#eef3fb" stroke="#c9d7ee"/><text x="40" y="56" font-size="11.5" font-weight="700" fill="#4a6aa5" text-anchor="start">EUROPEAN ECONOMIC AREA</text><circle cx="470" cy="330" r="40" fill="#f4f5f7" stroke="#b8c2cf" stroke-dasharray="4 3"/><path d="M114,126 C30,190 60,300 196,318" fill="none" stroke="#0b3d91" stroke-width="3.2" stroke-linecap="round" marker-end="url(#aN)"/><path d="M292,142 C420,40 680,40 812,150" fill="none" stroke="#16a085" stroke-width="3.2" stroke-linecap="round" marker-end="url(#aT)"/><path d="M818,170 C720,270 560,330 482,332" fill="none" stroke="#16a085" stroke-width="3.2" stroke-linecap="round"/><path d="M462,322 C380,300 300,240 286,166" fill="none" stroke="#16a085" stroke-width="3.2" stroke-linecap="round" marker-end="url(#aT)"/><path d="M836,178 C860,230 860,270 840,300" fill="none" stroke="#9aa7b8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#aG)"/><circle cx="280" cy="150" r="17" fill="none" stroke="#0b3d91" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="120" cy="120" r="6" fill="#fff" stroke="#0b3d91" stroke-width="2.4"/><text x="120" y="106" font-size="13" font-weight="600" fill="#14181f" text-anchor="middle">Hamburg</text><circle cx="280" cy="150" r="6" fill="#fff" stroke="#0b3d91" stroke-width="2.4"/><text x="280" y="124" font-size="13" font-weight="600" fill="#14181f" text-anchor="middle">Rotterdam</text><circle cx="210" cy="320" r="6" fill="#fff" stroke="#0b3d91" stroke-width="2.4"/><text x="210" y="346" font-size="13" font-weight="600" fill="#14181f" text-anchor="middle">Marseille</text><circle cx="470" cy="332" r="6" fill="#fff" stroke="#5f6b7a" stroke-width="2.4"/><text x="470" y="358" font-size="13" font-weight="600" fill="#14181f" text-anchor="middle">Tanger Med</text><circle cx="830" cy="160" r="6" fill="#fff" stroke="#5f6b7a" stroke-width="2.4"/><text x="842" y="164" font-size="13" font-weight="600" fill="#14181f" text-anchor="start">Shanghai</text><circle cx="830" cy="310" r="6" fill="#fff" stroke="#5f6b7a" stroke-width="2.4"/><text x="842" y="314" font-size="13" font-weight="600" fill="#14181f" text-anchor="start">Singapore</text><rect x="30.8" y="211" width="42.4" height="22" rx="11" fill="#0b3d91"/><text x="52" y="226.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">100%</text><text x="84" y="218" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="start">between two</text><text x="84" y="233" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="start">EEA ports</text><rect x="183.8" y="169" width="42.4" height="22" rx="11" fill="#0b3d91"/><text x="205" y="184.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">100%</text><text x="205" y="206" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">at berth and</text><text x="205" y="221" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">manoeuvring</text><rect x="522.6" y="51" width="34.8" height="22" rx="11" fill="#16a085"/><text x="540" y="66.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">50%</text><text x="540" y="94" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">departing the EEA</text><rect x="644.6" y="273" width="34.8" height="22" rx="11" fill="#16a085"/><text x="662" y="288.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">50%</text><text x="650" y="356" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">arriving: counted from Shanghai,</text><text x="650" y="371" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">because a stop at a listed</text><text x="650" y="386" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">transhipment port is not a port of call</text><rect x="881.4" y="229" width="27.2" height="22" rx="11" fill="#9aa7b8"/><text x="895" y="244.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">0%</text><text x="895" y="266" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">neither end</text><text x="895" y="281" font-size="12" font-weight="400" fill="#5f6b7a" text-anchor="middle">in the EEA</text><text x="470" y="392" font-size="11" font-weight="400" fill="#5f6b7a" text-anchor="middle">listed neighbouring</text><text x="470" y="406" font-size="11" font-weight="400" fill="#5f6b7a" text-anchor="middle">transhipment port</text></svg></div>
+    <p class="figcap">Schematic, not to scale. The percentage is the share of the voyage's emissions for which
+       allowances must be surrendered, whatever the flag. A stop at a listed neighbouring container transhipment
+       port outside the EEA — Tanger Med in Morocco is one — does not count as a port of call, so a container ship
+       cannot cut its liability to half of a short last leg by relaying cargo there. The voyage is counted from
+       the last port of call before it.</p>
     <p class="sub">Charging half of an international voyage is the compromise that made the extension defensible:
        the EU claims the leg it can plausibly connect to its own territory and leaves the rest. It also means a
        long-haul container route pays the same absolute amount whichever direction it runs, and that a ship cannot
@@ -399,6 +420,13 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
            at port-city air quality as much as at climate.</p>
       </div>
     </div>
+    <h3 style="margin-top:14px">The limit, year by year</h3>
+    <div class="chartbox" style="height:300px"><canvas id="feuChart"></canvas></div>
+    <p class="figcap">Maximum yearly average greenhouse gas intensity of the energy used on board, Article 4 of
+       Regulation (EU) 2023/1805: the 2020 reference of 91.16 gCO₂e/MJ reduced by 2% from 2025, 6% from 2030,
+       14.5% from 2035, 31% from 2040, 62% from 2045 and 80% from 2050. Fossil marine fuels sit close to the
+       reference line, so the early steps can be met with blending and biofuels; the steps from 2040 cannot.
+       A ship over the limit can pool its compliance with others or pay a penalty.</p>
     <p class="sub" style="margin:16px 0 0;margin-bottom:0">Note what makes FuelEU different from the ETS: it
        regulates the <em>intensity</em> of the energy, not the quantity of emissions, and it is well-to-wake, so it
        counts the emissions from producing the fuel as well as burning it. A ship can comply with the ETS by
@@ -565,13 +593,13 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
   </details>
 
   <footer>Compiled from Commission, EMSA and Union Registry sources, August–November 2026; policy status reviewed 1 December 2026. An orientation tool, not an official
-    publication — verify against the primary sources before relying on any figure.<br><span class="stamp"><strong>Last updated 10 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
+    publication — verify against the primary sources before relying on any figure.<br><span class="stamp"><strong>Last updated 11 December 2026.</strong> <a href="changelog.html">What changed &rarr;</a></span></footer>
 </section>
 
 
   <div class="sitefoot">
     <span>EU Climate Policy Explorer · an independent, non-commercial resource</span>
-    <span><strong>Last updated 10 December 2026</strong> · <a href="changelog.html">what changed</a></span>
+    <span><strong>Last updated 11 December 2026</strong> · <a href="changelog.html">what changed</a></span>
   </div>
 </div>
 
@@ -837,6 +865,30 @@ new Chart(document.getElementById("cmpChart"),{type:"bar",
     bar.appendChild(btn);
     box.parentNode.insertBefore(bar, box.nextSibling);
   });
+})();
+</script>
+<script>
+// ---------------------------------------------------------------- FuelEU Maritime step chart (11 Dec 2026)
+(function(){
+  const cv=document.getElementById("feuChart"); if(!cv||typeof Chart==="undefined") return;
+  const stepLbl=(fmt)=>({id:"stepLbl",afterDatasetsDraw(c){
+    const ctx=c.ctx; ctx.save(); ctx.font="600 11.5px -apple-system,Segoe UI,Roboto,sans-serif"; ctx.textAlign="left";
+    c.data.datasets.forEach((d,di)=>{ if(d.noLbl) return; const m=c.getDatasetMeta(di); if(m.hidden) return; ctx.fillStyle=d.borderColor;
+      d.data.forEach((v,i)=>{ if(v==null) return; const prev=i?d.data[i-1]:null; if(prev===v) return;
+        const pt=m.data[i]; ctx.fillText(fmt(v),pt.x+4,pt.y+(d.lblBelow?15:-6)); }); });
+    ctx.restore();}});
+  const Y=[]; for(let y=2025;y<=2052;y++) Y.push(y);
+  const R=y=>y>=2050?80:y>=2045?62:y>=2040?31:y>=2035?14.5:y>=2030?6:2;
+  const lim=y=>Math.round(91.16*(1-R(y)/100)*100)/100;
+  new Chart(cv,{type:"line",data:{labels:Y.map(y=>y===2052?"":String(y)),datasets:[
+      {label:"Maximum GHG intensity, gCO\u2082e/MJ",data:Y.map(lim),borderColor:"#0b3d91",backgroundColor:"rgba(11,61,145,.08)",fill:true,stepped:"before",borderWidth:2.5,pointRadius:0},
+      {label:"2020 reference, 91.16",data:Y.map(()=>91.16),borderColor:"#8a96a6",borderDash:[5,4],borderWidth:1.5,pointRadius:0,noLbl:true}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},
+        tooltip:{filter:i=>i.label!==""&&i.datasetIndex===0,callbacks:{label:c=>"Limit "+c.raw.toFixed(2)+" gCO\u2082e/MJ \u2014 \u2212"+R(Y[c.dataIndex])+"% on 2020"}}},
+      scales:{y:{beginAtZero:true,max:100,title:{display:true,text:"gCO\u2082e per MJ, well to wake"},grid:{color:"#eef1f5"}},
+              x:{grid:{display:false},ticks:{autoSkip:false,callback:function(v,i){const y=Y[i];return y%5===0?String(y):"";}}}}},
+    plugins:[stepLbl(v=>"\u2212"+Math.round((1-v/91.16)*1000)/10+"%")]});
 })();
 </script>
 </body>
