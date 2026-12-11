@@ -333,10 +333,10 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
       An importer using the producer's <em>actual</em> emissions can deduct the carbon price effectively paid, net of
       rebates and free allowances, certified by an accredited independent person — or use a default carbon price.
       An importer using <em>default</em> emission values can only use the Commission's default carbon price for the
-      country; certified payment evidence cannot be paired with default emissions. The default prices and their
-      methodology are to be published in the CBAM Registry before the first declarations. Article 6 Paris Agreement
-      credits count for at most 10% of emissions. The method is on the <a href="#formula">How it is calculated</a>
-      tab.</div>
+      country; certified payment evidence cannot be paired with default emissions. The Commission <em>may</em> make
+      default carbon prices available in the CBAM registry; the regulation sets no date. Article 6 Paris Agreement
+      credits count for at most 10% of the emissions covered by the mechanism, separately for direct and indirect
+      emissions. The method is on the <a href="#formula">How it is calculated</a> tab.</div>
   </div>
 
   <div class="panel">
@@ -745,8 +745,9 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
            Implementing Regulation (EU) 2026/2498 names the emissions trading systems, baseline-and-credit schemes and
            carbon taxes that qualify as a “carbon price” under Article 9, and the rebates each one involves. An importer
            whose producer pays under a listed mechanism does not have to argue that it is a carbon price at all. The
-           list is <strong>non-exhaustive</strong>: an unlisted mechanism can still qualify if it meets the criteria —
-           binding on all covered operators, priced on emissions, and applied regardless of where the goods are sold.
+           list is <strong>non-exhaustive</strong>: a mechanism that is not on it can still count if it is an emissions
+           trading system (including baseline-and-credit) or a carbon tax, levy or fee as Article 4 defines them; the
+           Commission assesses unlisted mechanisms and may add them when the annex is revised.
            Russia, Brazil, Morocco, Egypt and Vietnam are not listed, and none of them currently charges producers of
            CBAM goods a carbon price.</p>
         <p style="font-size:13.5px;color:#39414d"><strong>It is not country recognition, and it fixes no amount.</strong>
@@ -763,8 +764,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
            the EU allowance price of around €82–83 in late November 2026, so the importer still owes the difference.</p>
         <p style="font-size:13.5px;color:#39414d"><strong>With default emissions, a default price.</strong> An importer
            who uses the default emission values in the table above can only deduct the Commission's default carbon price
-           for the country, not a certified figure. Those default prices are to be published in the CBAM Registry and
-           were not yet available in November 2026.</p>
+           for the country, not a certified figure. The Commission may make those default prices available in the
+           CBAM registry; the regulation sets no date, and none were available in November 2026.</p>
       </div>
     </div>
   </div>
@@ -1066,7 +1067,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
           <strong>CP = ( P<sub>paid</sub> ÷ P<sub>ref</sub> ) × M<sub>g</sub></strong><br>
           <span class="dim">P<sub>paid</sub></span> carbon price effectively paid <strong>per tonne of the good</strong>,
             in euros, net of rebates; certified by an accredited independent person<br>
-          <span class="dim">P<sub>ref</sub></span> the yearly reference price of CBAM certificates, € per t CO₂e<br>
+          <span class="dim">P<sub>ref</sub></span> the yearly reference price of CBAM certificates, € per t CO₂e: the
+            average of the certificate prices published for the year of import, rounded to the cent<br>
           <span class="dim">M<sub>g</sub></span> tonnes of the good imported
         </div>
       </div>
@@ -1074,8 +1076,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
         <h3 style="font-size:14.5px;margin:0 0 4px">Default emissions (Article 7(2))</h3>
         <div class="eq" style="line-height:2;margin-top:6px">
           <strong>CP = ( DCP × SEE<sub>g</sub> ÷ P<sub>ref</sub> ) × M<sub>g</sub></strong><br>
-          <span class="dim">DCP</span> the Commission's default carbon price for the country, <strong>per tonne of
-            CO₂e</strong><br>
+          <span class="dim">DCP</span> the default carbon price made available by the Commission, <strong>per tonne
+            of CO₂e</strong><br>
           <span class="dim">SEE<sub>g</sub></span> the declared embedded emissions per tonne of the good, so that
             DCP × SEE<sub>g</sub> is again euros per tonne of the good<br>
           <span class="dim">P<sub>ref</sub>, M<sub>g</sub></span> as on the left
@@ -1083,13 +1085,36 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
       </div>
     </div>
     <p class="sub">Both lines end in the same unit: euros already paid per tonne of the good, divided by euros per
-       certificate, is certificates per tonne of the good; times the tonnes imported, it is certificates. The
-       difference is where the price per tonne of good comes from. On actual values the producer builds it up:
-       the carbon price paid on the emissions attributed to the good, including those of its precursors, minus
-       every rebate the scheme gives back — emissions covered by free allowances, emissions below a
-       baseline-and-credit benchmark, exempted emissions, reduced rates, refunds. On default values the
-       Commission's default price per tonne of CO₂e is simply multiplied by the default emissions.</p>
-
+       certificate, is certificates per tonne of the good; times the tonnes imported, it is certificates. What
+       differs is where the price per tonne of good comes from.</p>
+    <h3 style="font-size:14.5px;margin:16px 0 6px">How the producer builds P<sub>paid</sub> (Annex I)</h3>
+    <div class="eq" style="line-height:1.9">
+      <strong>P<sub>paid</sub> = direct part + indirect part + precursor part</strong>, summed over every mechanism that
+        applies<br>
+      each part = ( emissions attributed to a tonne of the good − rebated emissions attributed to it )
+        × ( carbon price per tonne − monetary rebates per tonne ) × yearly average exchange rate
+    </div>
+    <ul style="margin:0 0 14px;font-size:13.5px;color:#39414d;padding-left:20px">
+      <li><strong>Carbon price per tonne.</strong> For an emissions trading system, the weighted average auction price
+        for the period, or failing that the published secondary-market average or the exchange average; alternatively
+        the average purchase cost of the units still held in the registry at the end of the period. For a tax, the
+        applicable rate, reduced where the law reduces it, time-weighted if it changed during the period.</li>
+      <li><strong>Rebates come off in two places.</strong> Emissions exempted from paying — covered by free
+        allowances, below a baseline-and-credit benchmark, or exempt from the tax — come off the tonnes. Refunds and
+        other monetary compensation come off the price per tonne. A rebate the operator is entitled to but cannot
+        evidence wipes out the deduction; one fixed but not yet received is deducted at its official or maximum
+        amount; one the authorities confirm in writing was not requested, or was refused, is not deducted.</li>
+      <li><strong>Precursors</strong> carry the price certified for the installation that made them, if that
+        certification is by an accredited independent person, satisfactory and for the same period; otherwise the
+        default carbon price may be used for them. <strong>Indirect emissions</strong> may use an actual price or the
+        default; nothing is attributed for goods whose indirect emissions CBAM does not count (iron and steel,
+        aluminium, hydrogen).</li>
+      <li><strong>International credits</strong> under Article 6 of the Paris Agreement are priced only up to 10% of
+        the emissions covered by the mechanism, separately for direct and indirect emissions; credits above that are
+        priced at zero, as are credits with no evidenced market price.</li>
+      <li><strong>Where the default carbon price is used with actual emissions</strong>, the second formula is applied
+        separately to the direct, indirect and precursor emissions and the three results are added.</li>
+    </ul>
     <h3 style="margin-top:18px">From a carbon bill abroad to fewer certificates</h3>
     <p class="sub">The measured cement from China in the worked example above, made in a plant under a domestic
        emissions trading system. Set the local carbon price and how much of it comes back as free allowances or
@@ -1097,23 +1122,32 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
     <div class="figctl">
       <span class="figseg" id="cpRoute"><button data-r="B" class="on">Actual values</button><button data-r="A">Default values</button></span>
       <label id="cpPriceL">Local carbon price <input type="range" id="cpPrice" min="0" max="100" step="1" value="40"> <strong id="cpPriceV"></strong></label>
-      <label id="cpRebL">Covered by free allowances or other rebates <input type="range" id="cpReb" min="0" max="100" step="5" value="75"> <strong id="cpRebV"></strong></label>
+      <label id="cpRebL">Emissions covered by free allowances <input type="range" id="cpReb" min="0" max="100" step="5" value="75"> <strong id="cpRebV"></strong></label>
     </div>
     <div class="cpflow" id="cpFlow"></div>
     <div class="cpbar"><div class="cpbarlbl" id="cpBarLbl"></div><div class="cpbartrack"><div id="cpBarCp"></div><div id="cpBarRest"></div></div>
       <div class="figkey"><span><i style="background:#6b5bd2"></i>Deducted for the carbon price paid abroad</span><span><i style="background:#c0392b"></i>Certificates still to buy</span></div></div>
     <p class="figcap" id="cpCap"></p>
-    <p class="sub" style="margin:14px 0 0">With <strong>actual</strong> emissions the producer's figure must be
-       certified by an accredited independent person (CBAM verifiers can do this for 2026 and 2027); the declarant
-       may use the Commission's default carbon price instead. With <strong>default</strong> emissions only the
-       default carbon price is available. International credits under Article 6 of the Paris Agreement count for at
-       most 10% of the emissions, separately for direct and indirect; credits above that are valued at zero.
-       Revenue-funded subsidies for cutting emissions are not treated as rebates if they meet six conditions, among
-       them being open to every covered installation. In the cement example further up CP is set to zero. China's
-       national ETS is listed in Annex II and was extended to cement, steel and aluminium in 2025, but it allocates
-       allowances free against intensity benchmarks, so the net price a cement plant actually pays — and with it
-       CP — is likely to be small. The Commission will review the rules before the end of 2027; the status is on
-       the <a href="#how">How it works</a> tab.</p>
+    <h3 style="font-size:14.5px;margin:18px 0 6px">Who certifies it</h3>
+    <p class="sub">With <strong>actual</strong> emissions the producer's carbon price report must be certified by an
+       independent person accredited for this specific scope under EN ISO/IEC 17029, independent of the operator,
+       the CBAM authorities, the Commission and the regulator of the foreign mechanism. For the 2026 and 2027
+       reporting periods, a verifier already accredited for CBAM emissions may take on the role by requesting it in
+       the CBAM registry; that permission lapses on 30 September 2028 unless it gains the specific accreditation.
+       Misstatements count as material above 5% of the carbon price attributed to a tonne of the good, a physical
+       site visit is needed only where the certifier's risk analysis calls for it, and from 1 February 2027
+       certification reports are issued in the CBAM registry. The recitals add that a declarant using actual
+       emissions may also choose the default carbon price; with <strong>default</strong> emissions it is the only
+       option.</p>
+    <p class="sub">A subsidy paid out of carbon-price revenue does not count as a rebate only if all six conditions
+       hold: it aims to reduce emissions; the reduction is verified at application and after the investment; every
+       installation under the mechanism can get it, whatever price it pays; installations have to apply for it; each
+       decision and amount is public; and it actually led to lower emissions or concrete reduction measures.</p>
+    <p class="sub" style="margin-bottom:0">In the cement example further up CP is set to zero. China's national ETS
+       is listed in Annex II, with free allowances and a liability cap named as its rebates, and was extended to
+       cement, steel and aluminium in 2025; because it allocates free against intensity benchmarks, the net price a
+       cement plant actually pays — and with it CP — is likely to be small. The regulation has to be revised by 2027
+       at the latest; the status is on the <a href="#how">How it works</a> tab.</p>
   </div>
 </section>
 
@@ -1510,8 +1544,8 @@ header a.xnav .xico{width:18px;height:18px;border-radius:4px;display:block;flex:
           for some goods, indirect emissions from electricity, plus emissions embedded in relevant precursors.
           Default values apply where actual data is not available, and they are deliberately conservative.</li>
       <li><strong>The Article 9 deduction is simplified.</strong> Implementing Regulation (EU) 2026/2498, in force
-          since 19 November 2026, sets the method: the net carbon price paid, divided by the yearly average certificate
-          price and multiplied by the tonnes imported. The calculator approximates this by subtracting the € per tonne
+          since 19 November 2026, sets the method: the net carbon price paid per tonne of the good, divided by the yearly
+          reference price of CBAM certificates and multiplied by the tonnes imported. The calculator approximates this by subtracting the € per tonne
           you enter from the certificate price. Enter the price <em>net</em> of rebates and free allowances, as the
           regulation requires; with default emission values, only the Commission's default carbon price may be used.</li>
       <li><strong>The certificate price is held flat.</strong> It follows the EU ETS, so in practice it moves. All
@@ -2336,10 +2370,10 @@ run();
     document.getElementById("cpPriceL").firstChild.textContent=route==="B"?"Local carbon price ":"Commission's default carbon price ";
     let html, ppaid;
     if(route==="B"){
-      const gross=DIRECT*price, back=gross*reb; ppaid=gross-back;
-      html=step("1 · Carbon bill on the good",e2(gross),"per tonne of cement, before rebates",`${DIRECT.toFixed(3)} t CO\u2082 direct emissions \u00d7 \u20ac${price}`)+arr+
-           step("2 · Minus rebates","\u2212"+e2(back),"free allowances and the like",`${Math.round(reb*100)}% of the bill comes back`)+arr+
-           step("3 · P<sub>paid</sub>",e2(ppaid),"effectively paid per tonne of cement","certified by an independent person",true)+arr;
+      const exempt=DIRECT*reb, priced=DIRECT-exempt; ppaid=priced*price;
+      html=step("1 · Emissions in the good",DIRECT.toFixed(3)+" t","CO\u2082 per tonne of cement, direct","attributed from the plant's emissions covered by the mechanism")+arr+
+           step("2 · Minus rebated emissions","\u2212"+exempt.toFixed(3)+" t","covered by free allowances",`${Math.round(reb*100)}% of the emissions`)+arr+
+           step("3 · P<sub>paid</sub>",e2(ppaid),"effectively paid per tonne of cement",`${priced.toFixed(3)} t \u00d7 \u20ac${price} carbon price; certified`,true)+arr;
     } else {
       ppaid=price*SEE_A;
       html=step("1 · Default carbon price","\u20ac"+price,"per t CO\u2082e, set by the Commission","for the country of production")+arr+
@@ -2357,7 +2391,7 @@ run();
     document.getElementById("cpBarCp").style.width=(owed?ded/owed*100:0)+"%";
     document.getElementById("cpBarRest").style.width=(owed?rest/owed*100:0)+"%";
     document.getElementById("cpCap").innerHTML=route==="B"
-      ? "Illustrative scheme: the local system is assumed to price only the plant's direct emissions, as most do, so the clinker's 0.672 t of direct CO\u2082 per tonne of cement carries the price and the electricity does not. Under an intensity-based system like China's, free allowances cover most or all of the bill, so the rebate share is high. 2026 values: certificate price \u20ac82.32, CBAM factor 97.5%."
+      ? "Illustrative scheme, following Annex I: the local system is assumed to price only the plant's direct emissions, so the clinker's 0.672 t of direct CO\u2082 per tonne of cement carries the price and the electricity does not; no monetary refunds. Emissions covered by free allowances come off the tonnes before the price is applied. Under an intensity-based system like China's, free allowances cover most or all of the emissions. 2026 values: certificate price \u20ac82.32, CBAM factor 97.5%."
       : "On default values the importer cannot use the producer's evidence, only the Commission's default carbon price for the country, applied to the default emissions. The default prices are made available in the CBAM Registry; the slider stands in for the one that would apply. 2026 values: certificate price \u20ac82.32, CBAM factor 97.5%, 10% mark-up on defaults.";
   }
   document.getElementById("cpRoute").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return;
